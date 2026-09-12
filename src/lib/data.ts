@@ -1,4 +1,4 @@
-/* Content for Asquared Events. Case studies are representative engagements —
+/* Content for Asquared Events. Case studies are representative engagements -
    sectors and outcomes are true to the kind of work the studio delivers. */
 
 export type Service = {
@@ -21,7 +21,7 @@ export const services: Service[] = [
     blurb:
       "Annual days, town halls, retreats and leadership offsites that say something about the company throwing them.",
     detail:
-      "We treat a corporate event as a piece of internal communication, not a party with a logo taped on. Every run-sheet starts with the business reason for gathering — a merger, a milestone, a reset — and works backward from the feeling people should leave with.",
+      "We treat a corporate event as a piece of internal communication, not a party with a logo taped on. Every run-sheet starts with the business reason for gathering, a merger, a milestone, a reset, and works backward from the feeling people should leave with.",
     capabilities: [
       "Annual days & town halls",
       "Leadership offsites & retreats",
@@ -39,7 +39,7 @@ export const services: Service[] = [
     blurb:
       "Behavioural and soft-skills programmes built by a certified PoSH trainer who has coached 15,000+ people.",
     detail:
-      "This is where Asquared began. Programmes are facilitated, not lectured — role-play, debriefs and honest conversation over slide decks. From first-time managers to boardrooms, the goal is behaviour that outlasts the workshop.",
+      "This is where Asquared began. Programmes are facilitated, not lectured, role-play, debriefs and honest conversation over slide decks. From first-time managers to boardrooms, the goal is behaviour that outlasts the workshop.",
     capabilities: [
       "PoSH awareness & compliance",
       "First-time manager transitions",
@@ -55,7 +55,7 @@ export const services: Service[] = [
     title: "Virtual & Hybrid Events",
     kicker: "Zoom la irundhaalum, fun guarantee",
     blurb:
-      "Broadcast-quality digital events that hold a distributed audience — because attention is the hardest currency online.",
+      "Broadcast-quality digital events that hold a distributed audience, because attention is the hardest currency online.",
     detail:
       "A camera and a Zoom link is not a virtual event. We build shows: multi-cam direction, live graphics, moderated interaction and a room energy that travels down the wire to people in nine time zones.",
     capabilities: [
@@ -73,7 +73,7 @@ export const services: Service[] = [
     title: "Workshops & Team Building",
     kicker: "Boss-level skills, fun-filled drills",
     blurb:
-      "Half-day experiences that get a team laughing first and collaborating second — the order matters.",
+      "Half-day experiences that get a team laughing first and collaborating second, the order matters.",
     detail:
       "Team building has a bad name because most of it is trust-falls and forced fun. Ours is designed around a real friction the team is facing, wrapped in an experience they'll actually talk about on Monday.",
     capabilities: [
@@ -93,7 +93,7 @@ export const services: Service[] = [
     blurb:
       "Milestone birthdays, anniversaries and intimate celebrations styled with the same rigour as our corporate work.",
     detail:
-      "Personal events are held to a higher bar, not a lower one — because the guest list is your family. We design, style and run the day so the hosts get to be guests at their own celebration.",
+      "Personal events are held to a higher bar, not a lower one, because the guest list is your family. We design, style and run the day so the hosts get to be guests at their own celebration.",
     capabilities: [
       "Milestone birthdays & anniversaries",
       "Intimate weddings & receptions",
@@ -149,7 +149,7 @@ export const caseStudies: CaseStudy[] = [
     location: "Bengaluru + streamed worldwide",
     title: "A sales kickoff that closed the distance",
     summary:
-      "1,200 people across 11 countries, one stage, one story — a hybrid kickoff that felt like a single room.",
+      "1,200 people across 11 countries, one stage, one story, a hybrid kickoff that felt like a single room.",
     services: ["Virtual & Hybrid Events", "Corporate Events"],
     cover: "/images/HybridVirtuals2.jpg",
     gallery: ["/images/HybridVirtuals1.jpg", "/images/VirtualEvent.jpg", "/images/CorporateEvent2.jpg"],
@@ -157,7 +157,7 @@ export const caseStudies: CaseStudy[] = [
       "A newly merged sales org was spread across three continents and had never met in person. The mandate: one kickoff that made a distributed team feel like a company, without a travel budget for everyone.",
     approach: [
       "Built a broadcast studio in Bengaluru with a live in-room audience of 300 and a directed multi-cam stream for 900 remote.",
-      "Designed a shared narrative arc so every segment — however local — ladders into one company story.",
+      "Designed a shared narrative arc so every segment, however local, ladders into one company story.",
       "Ran moderated breakout rooms by region, then pulled the best moments back to the main stage in real time.",
     ],
     results: [
@@ -281,7 +281,7 @@ export const testimonials = [
     org: "Product company",
   },
   {
-    text: "Every vendor promises 'seamless'. This is the first team that was actually invisible on the day — everything just worked.",
+    text: "Every vendor promises 'seamless'. This is the first team that was actually invisible on the day, everything just worked.",
     author: "Founder",
     org: "D2C brand",
   },
@@ -296,7 +296,7 @@ export const approach = [
   {
     no: "01",
     title: "Listen for the real brief",
-    body: "The stated brief and the real one are rarely the same. We start by finding out why you're actually gathering people — then design to that.",
+    body: "The stated brief and the real one are rarely the same. We start by finding out why you're actually gathering people, then design to that.",
   },
   {
     no: "02",
@@ -306,7 +306,7 @@ export const approach = [
   {
     no: "03",
     title: "Produce like it's live TV",
-    body: "Detailed cue sheets, redundancy on everything that matters, and a crew that has seen the thing go wrong before — so it doesn't.",
+    body: "Detailed cue sheets, redundancy on everything that matters, and a crew that has seen the thing go wrong before, so it doesn't.",
   },
   {
     no: "04",
@@ -322,7 +322,7 @@ export const values = [
   },
   {
     title: "Substance over spectacle",
-    body: "Anyone can spend money on lights. We're interested in what the event is for — and whether it worked.",
+    body: "Anyone can spend money on lights. We're interested in what the event is for, and whether it worked.",
   },
   {
     title: "Local roots, global standard",
@@ -343,7 +343,7 @@ export const timeline = [
   {
     year: "2016",
     title: "A curriculum of her own",
-    body: "Twenty-plus soft-skills programmes take shape — communication, presence, campus-to-corporate — refined across colleges and MNCs.",
+    body: "Twenty-plus soft-skills programmes take shape, communication, presence, campus-to-corporate, refined across colleges and MNCs.",
   },
   {
     year: "2019",
@@ -353,7 +353,7 @@ export const timeline = [
   {
     year: "2021",
     title: "Education meets entertainment",
-    body: "Asquared is born from a simple conviction — that learning and joy belong in the same room. Training grows into events.",
+    body: "Asquared is born from a simple conviction, that learning and joy belong in the same room. Training grows into events.",
   },
   {
     year: "Today",
@@ -401,7 +401,7 @@ export const posts: Post[] = [
     cover: "/images/VirtualEvent.jpg",
     body: [
       "The most common hybrid setup is a single camera at the back of the room and a Zoom link. For the people in the room it's fine. For everyone at home it's a lesson in feeling second-class.",
-      "Remote attendees don't need to see the room. They need to be directed — close-ups, graphics, a host who talks to them by name, moments built for the screen and not just captured off the stage.",
+      "Remote attendees don't need to see the room. They need to be directed, close-ups, graphics, a host who talks to them by name, moments built for the screen and not just captured off the stage.",
       "Treat the stream as its own show with its own director, and the two audiences finally feel equal. That's the whole game.",
     ],
   },

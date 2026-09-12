@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 
-/* Word-by-word rise for display headlines — gives copy a hand-set feel. */
+/* Word-by-word rise for display headlines, gives copy a hand-set feel. */
 export default function AnimatedText({
   text,
   className,
@@ -33,7 +33,7 @@ export default function AnimatedText({
       aria-label={text}
     >
       {words.map((word, i) => (
-        <span key={i} className="inline-block overflow-hidden align-bottom">
+        <span key={i} className="inline-block overflow-hidden pb-[0.2em] align-bottom">
           <motion.span
             className="inline-block"
             variants={{

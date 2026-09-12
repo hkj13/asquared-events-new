@@ -35,16 +35,16 @@ export default function Hero() {
             className="eyebrow flex items-center gap-3 text-gold-deep"
           >
             <span className="inline-block h-px w-10 bg-gold" />
-            Events · Training · Experiences — est. 2013
+            Events · Training · Experiences, est. 2013
           </motion.p>
 
-          <h1 className="mt-7 font-display text-[13.5vw] font-normal leading-[0.86] tracking-[-0.02em] text-ink sm:text-[10vw] md:mt-9 md:text-[7.4vw]">
-            <span className="block overflow-hidden">
+          <h1 className="mt-7 font-display text-[13.5vw] font-normal leading-[0.92] tracking-[-0.02em] text-ink sm:text-[10vw] md:mt-9 md:text-[7.4vw]">
+            <span className="block overflow-hidden pb-[0.22em]">
               <motion.span custom={0} variants={rise} initial="hidden" animate="visible" className="block">
                 We make
               </motion.span>
             </span>
-            <span className="block overflow-hidden">
+            <span className="block overflow-hidden pb-[0.22em]">
               <motion.span
                 custom={1}
                 variants={rise}
@@ -55,7 +55,7 @@ export default function Hero() {
                 gatherings
               </motion.span>
             </span>
-            <span className="block overflow-hidden">
+            <span className="block overflow-hidden pb-[0.22em]">
               <motion.span custom={2} variants={rise} initial="hidden" animate="visible" className="block">
                 worth having.
               </motion.span>
@@ -69,7 +69,7 @@ export default function Hero() {
             className="mt-9 flex flex-col gap-6 sm:flex-row sm:items-end"
           >
             <p className="max-w-md text-base leading-relaxed text-ink/70 md:text-lg">
-              A boutique events &amp; learning studio out of Tamil Nadu — designing
+              A boutique events &amp; learning studio out of Tamil Nadu, designing
               corporate events, leadership offsites, virtual productions and behavioural
               training for audiences around the world.
             </p>
@@ -108,7 +108,7 @@ export default function Hero() {
             transition={{ delay: 1, duration: 1 }}
             className="mt-3 font-mono text-xs uppercase tracking-widest text-ink/50"
           >
-            (Fig. 01) — Waterfront gala, Kerala
+            (Fig. 01), Waterfront gala, Kerala
           </motion.p>
         </div>
       </div>

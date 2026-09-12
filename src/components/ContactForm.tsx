@@ -22,12 +22,12 @@ export default function ContactForm() {
     message: "",
   });
 
-  const composed = `Hi Asquared — I'd like to talk about an event.
-Name: ${form.name || "—"}
-Organisation: ${form.org || "—"}
+  const composed = `Hi Asquared, I'd like to talk about an event.
+Name: ${form.name || "-"}
+Organisation: ${form.org || "-"}
 Interested in: ${form.service}
-Timing: ${form.when || "—"}
-Details: ${form.message || "—"}`;
+Timing: ${form.when || "-"}
+Details: ${form.message || "-"}`;
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -88,7 +88,7 @@ Details: ${form.message || "—"}`;
         </a>
         <a
           href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(
-            "Event enquiry — " + (form.name || "Website")
+            "Event enquiry, " + (form.name || "Website")
           )}&body=${encodeURIComponent(composed)}`}
           className="flex-1 rounded-full border border-ink px-8 py-4 text-center text-ink transition-colors duration-300 hover:bg-ink hover:text-cream"
         >
@@ -96,7 +96,7 @@ Details: ${form.message || "—"}`;
         </a>
       </div>
       <p className="text-xs text-ink/45">
-        Both buttons open a pre-filled message — nothing is sent until you hit send in your own app.
+        Both buttons open a pre-filled message, nothing is sent until you hit send in your own app.
       </p>
     </form>
   );

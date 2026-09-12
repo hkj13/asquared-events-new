@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
-/* A small trailing ring — a quiet bit of craft that reads as bespoke,
+/* A small trailing ring, a quiet bit of craft that reads as bespoke,
    not templated. Hidden on touch devices. */
 export default function Cursor() {
   const [enabled, setEnabled] = useState(false);

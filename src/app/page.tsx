@@ -36,14 +36,14 @@ export default function Home() {
           </div>
           <div className="md:col-span-9">
             <AnimatedText
-              text="We started in a training room, not a banquet hall — which is why we care less about the chandelier and more about what people carry home."
+              text="We started in a training room, not a banquet hall, which is why we care less about the chandelier and more about what people carry home."
               className="font-display text-3xl font-light leading-[1.15] tracking-tight text-ink sm:text-4xl md:text-[2.9rem]"
             />
             <Reveal delay={0.2}>
               <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink/70">
                 Asquared is a studio built on a stubborn belief: education and
                 entertainment belong in the same room. That thinking runs through
-                everything — a global product launch, a factory-floor PoSH session, a
+                everything, a global product launch, a factory-floor PoSH session, a
                 fiftieth birthday. Different rooms, same obsession with the outcome.
               </p>
             </Reveal>
@@ -147,7 +147,7 @@ export default function Home() {
             <Reveal delay={0.15}>
               <p className="mt-6 text-lg leading-relaxed text-ink/70">
                 From the quiet streets of Madurai to boardrooms across India, Archana&rsquo;s
-                path began by accident — a customer-support executive asked to train a batch
+                path began by accident, a customer-support executive asked to train a batch
                 of new hires. She never went back to the desk.
               </p>
             </Reveal>

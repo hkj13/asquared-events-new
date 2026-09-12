@@ -15,7 +15,7 @@ export default function Footer() {
               <span className="italic text-gold-soft">people remember.</span>
             </h2>
             <a
-              href={whatsappLink("Hi Asquared — I'd like to talk about an event.")}
+              href={whatsappLink("Hi Asquared, I'd like to talk about an event.")}
               target="_blank"
               rel="noopener noreferrer"
               className="group mt-10 inline-flex items-center gap-3 text-lg text-cream"

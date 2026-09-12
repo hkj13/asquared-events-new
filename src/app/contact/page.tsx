@@ -16,7 +16,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Tell us what you're gathering for."
-        intro="The best projects start with a conversation, not a quote. Tell us a little about it and we'll come back with honest thoughts — and whether we're the right studio for it."
+        intro="The best projects start with a conversation, not a quote. Tell us a little about it and we'll come back with honest thoughts, and whether we're the right studio for it."
       />
 
       <div className="mx-auto max-w-edge px-5 pb-28 md:px-10">
@@ -54,7 +54,7 @@ export default function ContactPage() {
               <div className="mt-10 border-t border-gold/40 pt-6">
                 <p className="eyebrow text-ink/50">Fastest reply</p>
                 <a
-                  href={whatsappLink("Hi Asquared — I'd like to talk about an event.")}
+                  href={whatsappLink("Hi Asquared, I'd like to talk about an event.")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-3 inline-flex items-center gap-2 text-lg text-ink"

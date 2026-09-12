@@ -52,7 +52,7 @@ export default function Navbar() {
               </Link>
             ))}
             <a
-              href={whatsappLink("Hi Asquared — I'd like to talk about an event.")}
+              href={whatsappLink("Hi Asquared, I'd like to talk about an event.")}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full border border-ink px-5 py-2 text-sm text-ink transition-colors duration-300 hover:bg-ink hover:text-cream"

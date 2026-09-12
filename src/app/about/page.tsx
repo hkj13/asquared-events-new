@@ -10,7 +10,7 @@ import { timeline, values, stats } from "@/lib/data";
 export const metadata: Metadata = {
   title: "The Studio",
   description:
-    "Asquared Events is a boutique events & learning studio founded by Archana Chandrasekar — built on the belief that education and entertainment belong in the same room.",
+    "Asquared Events is a boutique events & learning studio founded by Archana Chandrasekar, built on the belief that education and entertainment belong in the same room.",
 };
 
 export default function AboutPage() {
@@ -19,7 +19,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="The studio"
         title="A studio that grew up in a training room."
-        intro="Asquared isn't an events agency that added training, or a training firm that added events. It's both from the start — because we've never believed the two should be separate."
+        intro="Asquared isn't an events agency that added training, or a training firm that added events. It's both from the start, because we've never believed the two should be separate."
       />
 
       {/* Founder split */}
@@ -47,7 +47,7 @@ export default function AboutPage() {
               <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink/75">
                 <p>
                   It started with an accident. A customer-support executive in Chennai was
-                  asked to train a batch of new hires — and discovered she was far better at
+                  asked to train a batch of new hires, and discovered she was far better at
                   the front of the room than behind a desk.
                 </p>
                 <p>

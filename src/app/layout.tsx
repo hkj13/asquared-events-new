@@ -23,11 +23,11 @@ const SITE = "https://asquared-events.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "Asquared Events — Events, Training & Experiences that move people",
+    default: "Asquared Events, Events, Training & Experiences that move people",
     template: "%s · Asquared Events",
   },
   description:
-    "Asquared Events designs corporate events, leadership offsites, virtual & hybrid productions and behavioural training — from India for audiences worldwide. Founded by Archana Chandrasekar.",
+    "Asquared Events designs corporate events, leadership offsites, virtual & hybrid productions and behavioural training, from India for audiences worldwide. Founded by Archana Chandrasekar.",
   keywords: [
     "event management India",
     "corporate events",
@@ -39,9 +39,9 @@ export const metadata: Metadata = {
     "Asquared Events",
   ],
   openGraph: {
-    title: "Asquared Events — Events, Training & Experiences that move people",
+    title: "Asquared Events, Events, Training & Experiences that move people",
     description:
-      "A boutique events and learning studio crafting gatherings that people remember — corporate, social, virtual and beyond.",
+      "A boutique events and learning studio crafting gatherings that people remember, corporate, social, virtual and beyond.",
     url: SITE,
     siteName: "Asquared Events",
     type: "website",

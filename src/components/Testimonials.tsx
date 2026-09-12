@@ -39,7 +39,7 @@ export default function Testimonials() {
               {t.text}
             </p>
             <footer className="mt-8 text-sm not-italic text-ink/60">
-              <span className="text-ink">{t.author}</span> — {t.org}
+              <span className="text-ink">{t.author}</span>, {t.org}
             </footer>
           </motion.blockquote>
         </AnimatePresence>

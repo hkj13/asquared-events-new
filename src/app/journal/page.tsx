@@ -8,7 +8,7 @@ import { posts } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Journal",
   description:
-    "Notes on events, training and the craft of gathering people — opinions from the Asquared studio.",
+    "Notes on events, training and the craft of gathering people, opinions from the Asquared studio.",
 };
 
 export default function JournalPage() {

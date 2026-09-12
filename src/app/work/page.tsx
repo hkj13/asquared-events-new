@@ -9,7 +9,7 @@ import { caseStudies } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Selected case studies from Asquared Events — hybrid kickoffs, leadership offsites, PoSH rollouts and brand activations, with the outcomes that mattered.",
+    "Selected case studies from Asquared Events, hybrid kickoffs, leadership offsites, PoSH rollouts and brand activations, with the outcomes that mattered.",
 };
 
 export default function WorkPage() {
@@ -18,7 +18,7 @@ export default function WorkPage() {
       <PageHeader
         eyebrow="Selected work"
         title="Proof, not promises."
-        intro="A boutique studio doesn't do hundreds of events a year — it does a handful, properly. Here are a few, told through the problem we were actually hired to solve. Client names are held in confidence; the outcomes are real."
+        intro="A boutique studio doesn't do hundreds of events a year, it does a handful, properly. Here are a few, told through the problem we were actually hired to solve. Client names are held in confidence; the outcomes are real."
       />
 
       <div className="mx-auto max-w-edge px-5 pb-28 md:px-10">

@@ -130,7 +130,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             <p className="font-display text-2xl font-light italic leading-snug text-ink sm:text-3xl md:text-4xl">
               &ldquo;{study.quote.text}&rdquo;
             </p>
-            <p className="mt-8 text-sm text-ink/60">— {study.quote.author}</p>
+            <p className="mt-8 text-sm text-ink/60">- {study.quote.author}</p>
           </Reveal>
         </section>
       )}

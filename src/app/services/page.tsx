@@ -9,7 +9,7 @@ import { whatsappLink } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Corporate events, training & development, virtual & hybrid production, workshops, celebrations and brand activations — the full Asquared range.",
+    "Corporate events, training & development, virtual & hybrid production, workshops, celebrations and brand activations, the full Asquared range.",
 };
 
 export default function ServicesPage() {
@@ -18,7 +18,7 @@ export default function ServicesPage() {
       <PageHeader
         eyebrow="What we do"
         title="Six disciplines, one obsession with the outcome."
-        intro="We're deliberately not a full-service everything-shop. These are the six things we do properly — and we'd rather turn down the seventh than do it badly."
+        intro="We're deliberately not a full-service everything-shop. These are the six things we do properly, and we'd rather turn down the seventh than do it badly."
       />
 
       <div className="mx-auto max-w-edge px-5 md:px-10">
@@ -74,7 +74,7 @@ export default function ServicesPage() {
                 </Reveal>
                 <Reveal delay={0.3}>
                   <a
-                    href={whatsappLink(`Hi Asquared — I'm interested in ${s.title}.`)}
+                    href={whatsappLink(`Hi Asquared, I'm interested in ${s.title}.`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group mt-9 inline-flex items-center gap-3 text-ink"
@@ -93,7 +93,7 @@ export default function ServicesPage() {
         <div className="border-t border-ink/15 pt-10">
           <p className="max-w-2xl font-display text-2xl font-light italic leading-snug text-ink md:text-3xl">
             Not sure which of these you need? That&rsquo;s usually a sign the brief is
-            still forming — which is exactly the conversation we like to start with.
+            still forming, which is exactly the conversation we like to start with.
           </p>
           <Link href="/contact" className="group mt-8 inline-flex items-center gap-3 text-ink">
             <span className="link-underline">Let&rsquo;s figure it out together</span>
