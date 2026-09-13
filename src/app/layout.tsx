@@ -48,7 +48,13 @@ export const metadata: Metadata = {
     images: [{ url: "/images/Homebg1.jpg", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image" },
-  icons: { icon: "/images/Logo.jpg" },
+  icons: {
+    icon: [
+      { url: "/images/logo-mark.png", type: "image/png" },
+      { url: "/icon.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/icon.png",
+  },
 };
 
 export default function RootLayout({

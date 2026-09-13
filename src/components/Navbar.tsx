@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -30,12 +31,17 @@ export default function Navbar() {
         }`}
       >
         <nav className="mx-auto flex max-w-edge items-center justify-between px-5 py-4 md:px-10">
-          <Link href="/" className="group flex items-baseline gap-2" aria-label="Asquared Events home">
+          <Link href="/" className="group flex items-center gap-2.5" aria-label="Asquared Events home">
+            <Image
+              src="/images/logo-mark.png"
+              alt="Asquared Events"
+              width={568}
+              height={437}
+              priority
+              className="h-9 w-auto transition-transform duration-500 group-hover:rotate-[-4deg] md:h-10"
+            />
             <span className="font-display text-2xl font-medium leading-none tracking-tight text-ink">
               Asquared
-            </span>
-            <span className="font-display text-2xl italic leading-none text-gold">
-              &sup2;
             </span>
           </Link>
 

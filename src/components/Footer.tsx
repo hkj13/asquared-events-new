@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { NAV, CONTACT, whatsappLink } from "@/lib/site";
 
 export default function Footer() {
@@ -8,6 +9,13 @@ export default function Footer() {
       <div className="mx-auto max-w-edge px-5 py-20 md:px-10 md:py-28">
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-7">
+            <Image
+              src="/images/logo-mark-light.png"
+              alt="Asquared Events"
+              width={568}
+              height={437}
+              className="mb-8 h-12 w-auto md:h-14"
+            />
             <p className="eyebrow text-gold-soft">Have something worth gathering for?</p>
             <h2 className="mt-6 font-display text-4xl leading-[1.05] text-cream sm:text-5xl md:text-6xl">
               Let&rsquo;s make something
