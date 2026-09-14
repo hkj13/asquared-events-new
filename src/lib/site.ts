@@ -1,7 +1,7 @@
 export const CONTACT = {
   phone: "+91 82208 40689",
   phoneRaw: "918220840689",
-  email: "hello@asquared-events.com",
+  email: "enquiry.asquared@gmail.com",
   whatsapp: "918220840689",
   location: "Chennai · Madurai · Tamil Nadu & beyond",
   instagram: "https://instagram.com/",
