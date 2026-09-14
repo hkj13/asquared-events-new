@@ -7,6 +7,9 @@ import Testimonials from "@/components/Testimonials";
 import Marquee from "@/components/Marquee";
 import Reveal from "@/components/Reveal";
 import AnimatedText from "@/components/AnimatedText";
+import MagicBookClub from "@/components/MagicBookClub";
+import Reach from "@/components/Reach";
+import Recognitions from "@/components/Recognitions";
 import { caseStudies, stats, approach } from "@/lib/data";
 
 export default function Home() {
@@ -122,6 +125,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Magic Book Club */}
+      <MagicBookClub />
+
       {/* Founder feature */}
       <section className="mx-auto max-w-edge px-5 py-24 md:px-10 md:py-36">
         <div className="grid items-center gap-12 md:grid-cols-12">
@@ -132,7 +138,7 @@ export default function Home() {
                 alt="Archana Chandrasekar, founder of Asquared Events"
                 fill
                 sizes="(max-width: 768px) 100vw, 40vw"
-                className="object-cover"
+                className="object-cover object-[center_top]"
               />
             </div>
           </Reveal>
@@ -153,9 +159,10 @@ export default function Home() {
             </Reveal>
             <Reveal delay={0.25}>
               <p className="mt-5 text-lg leading-relaxed text-ink/70">
-                A decade on, she&rsquo;s an internationally trained soft-skills facilitator,
-                a certified PoSH trainer, and the reason Asquared treats every event as a
-                chance to teach something and every training as a chance to delight.
+                A decade on, she has trained 15,000+ people across India, built a reading
+                community of 50+ members, grown a 7,000-strong YouTube audience, and stepped
+                onto stages from Chennai to abroad, an internationally trained facilitator and
+                certified PoSH trainer who still believes learning should feel like joy.
               </p>
             </Reveal>
             <Reveal delay={0.35}>
@@ -167,6 +174,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Reach */}
+      <Reach />
 
       {/* Approach */}
       <section className="border-y border-ink/15 bg-paper py-24 md:py-36">
@@ -191,6 +201,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Recognitions */}
+      <Recognitions />
 
       {/* Testimonials */}
       <section className="mx-auto max-w-edge px-5 py-24 md:px-10 md:py-36">

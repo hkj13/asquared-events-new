@@ -4,6 +4,7 @@ export const CONTACT = {
   email: "enquiry.asquared@gmail.com",
   whatsapp: "918220840689",
   location: "Chennai · Madurai · Tamil Nadu & beyond",
+  youtubeCount: "7K+",
   instagram: "https://instagram.com/",
   linkedin: "https://linkedin.com/",
   youtube: "https://youtube.com/",

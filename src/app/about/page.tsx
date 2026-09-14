@@ -5,6 +5,7 @@ import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 import AnimatedText from "@/components/AnimatedText";
 import Marquee from "@/components/Marquee";
+import Recognitions from "@/components/Recognitions";
 import { timeline, values, stats } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -32,7 +33,7 @@ export default function AboutPage() {
                 alt="Archana Chandrasekar"
                 fill
                 sizes="(max-width: 768px) 100vw, 48vw"
-                className="object-cover"
+                className="object-cover object-[center_top]"
               />
             </div>
           </Reveal>
@@ -76,7 +77,7 @@ export default function AboutPage() {
           <p className="eyebrow text-gold-deep">(The road here)</p>
         </Reveal>
         <AnimatedText
-          text="Twelve years, told in five moments."
+          text="Twelve years, told in six moments."
           className="mt-5 max-w-3xl font-display text-4xl font-normal leading-tight tracking-tight text-ink md:text-6xl"
         />
         <div className="mt-16">
@@ -125,6 +126,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Recognitions */}
+      <Recognitions />
 
       {/* Stats + CTA */}
       <section className="mx-auto max-w-edge px-5 py-24 md:px-10 md:py-32">

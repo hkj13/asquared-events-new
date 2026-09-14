@@ -4,7 +4,7 @@ import { caseStudies, posts } from "@/lib/data";
 const BASE = "https://asquared-events.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/work", "/services", "/about", "/journal", "/contact"].map(
+  const staticRoutes = ["", "/work", "/services", "/about", "/journal", "/contact", "/legal"].map(
     (path) => ({
       url: `${BASE}${path}`,
       lastModified: new Date(),

@@ -62,12 +62,15 @@ export default function Footer() {
                   </a>
                 </li>
                 <li className="text-cream/60">{CONTACT.location}</li>
-                <li className="flex gap-4 pt-2 text-cream/80">
+                <li className="flex flex-wrap gap-4 pt-2 text-cream/80">
                   <a href={CONTACT.instagram} className="link-underline" target="_blank" rel="noopener noreferrer">
                     Instagram
                   </a>
                   <a href={CONTACT.linkedin} className="link-underline" target="_blank" rel="noopener noreferrer">
                     LinkedIn
+                  </a>
+                  <a href={CONTACT.youtube} className="link-underline" target="_blank" rel="noopener noreferrer">
+                    YouTube ({CONTACT.youtubeCount})
                   </a>
                 </li>
               </ul>
@@ -77,9 +80,23 @@ export default function Footer() {
 
         <div className="rule mt-20 opacity-40" />
 
+        <p className="mt-8 max-w-3xl text-xs leading-relaxed text-cream/45">
+          Disclaimer: all photographs on this site are from Asquared&rsquo;s own events,
+          training sessions and community meets, shared with the consent of those involved
+          and used here to represent our work. The Asquared Events name, logo and content are
+          the property of Asquared Events. Third-party names, brands and event marks belong to
+          their respective owners. Case-study figures are indicative and client identities are
+          kept confidential.
+        </p>
+
         <div className="mt-8 flex flex-col justify-between gap-4 text-xs text-cream/50 sm:flex-row">
-          <p>&copy; {year} Asquared Events. A boutique events &amp; learning studio.</p>
-          <p>From Tamil Nadu, for audiences everywhere.</p>
+          <p>&copy; {year} Asquared Events. All rights reserved.</p>
+          <div className="flex gap-5">
+            <Link href="/legal" className="link-underline">
+              Disclaimer &amp; credits
+            </Link>
+            <span className="text-cream/40">From Tamil Nadu, for audiences everywhere.</span>
+          </div>
         </div>
       </div>
 

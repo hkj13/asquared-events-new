@@ -108,7 +108,7 @@ export default function Hero() {
             transition={{ delay: 1, duration: 1 }}
             className="mt-3 font-mono text-xs uppercase tracking-widest text-ink/50"
           >
-            (Fig. 01), Waterfront gala, Kerala
+            (Fig. 01), a room set to be remembered
           </motion.p>
         </div>
       </div>
