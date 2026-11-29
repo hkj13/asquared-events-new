@@ -3,8 +3,12 @@
 @tailwind utilities;
 
 :root {
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --canvas: #faf8f5;
+  --ink: #1a1a1a;
+  --slate: #4a4a4a;
+  --champagne: #c5a059;
+  --card: #ffffff;
+  --divider: #e6e1da;
 }
 
 html {
@@ -13,49 +17,52 @@ html {
 }
 
 body {
-  background-color: #f5edd9;
-  color: #171207;
+  background-color: var(--canvas);
+  color: var(--ink);
   font-family: var(--font-sans);
   overflow-x: hidden;
 }
 
-/* Editorial helpers ---------------------------------------------------- */
-.eyebrow {
-  font-family: var(--font-sans);
-  text-transform: uppercase;
-  letter-spacing: 0.28em;
-  font-size: 0.72rem;
-  font-weight: 500;
+@layer components {
+  /* Small-caps label that sits above headings */
+  .eyebrow {
+    @apply font-sans text-[0.7rem] font-semibold uppercase tracking-eyebrow text-champagne-deep;
+  }
+
+  /* Generous, uncluttered vertical rhythm */
+  .section {
+    @apply mx-auto max-w-edge px-5 py-24 md:px-10 md:py-32;
+  }
+
+  .h-display {
+    @apply font-serif font-medium leading-[1.05] tracking-[-0.01em] text-ink;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-none px-7 py-3.5 text-sm font-medium tracking-wide transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-canvas hover:bg-champagne hover:text-ink;
+  }
+  .btn-outline {
+    @apply btn border border-ink/80 text-ink hover:border-champagne hover:bg-champagne hover:text-ink;
+  }
+  .btn-light {
+    @apply btn bg-canvas text-ink hover:bg-champagne;
+  }
+
+  .field {
+    @apply w-full border border-divider bg-card px-4 py-3 text-[0.95rem] text-ink outline-none transition-colors placeholder:text-slate/50 focus:border-champagne focus:ring-1 focus:ring-champagne;
+  }
+  .label {
+    @apply mb-2 block text-xs font-semibold uppercase tracking-[0.14em] text-ink;
+  }
 }
 
-.rule {
+/* Gold hairline */
+.rule-gold {
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    rgba(138, 103, 33, 0) 0%,
-    rgba(138, 103, 33, 0.5) 20%,
-    rgba(138, 103, 33, 0.5) 80%,
-    rgba(138, 103, 33, 0) 100%
-  );
-}
-
-/* Big display numerals used to number sections */
-.section-index {
-  font-family: var(--font-display);
-  font-variation-settings: "opsz" 144;
-  line-height: 0.8;
-}
-
-/* Fine film grain overlay for a printed / analog feel */
-.grain::before {
-  content: "";
-  position: fixed;
-  inset: -50%;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 8s steps(6) infinite;
+  background: linear-gradient(90deg, transparent, var(--champagne), transparent);
 }
 
 /* Link underline that draws on hover */
@@ -66,7 +73,7 @@ body {
   content: "";
   position: absolute;
   left: 0;
-  bottom: -2px;
+  bottom: -3px;
   height: 1px;
   width: 100%;
   background: currentColor;
@@ -79,30 +86,17 @@ body {
   transform-origin: left;
 }
 
-/* Marquee track */
-.marquee-track {
-  display: flex;
-  width: max-content;
-}
-
 ::selection {
-  background: #b4893c;
-  color: #fbf6e9;
+  background: #c5a059;
+  color: #1a1a1a;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #f5edd9;
-}
-::-webkit-scrollbar-thumb {
-  background: #c9a95f;
-  border-radius: 0;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #b4893c;
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
 }
 
 /* Respect reduced motion */

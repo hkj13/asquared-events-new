@@ -1,31 +1,42 @@
 import type { MetadataRoute } from "next";
-import { caseStudies, posts } from "@/lib/data";
+import { SITE_URL } from "@/lib/site";
+import { getReflections, getUpcomingWorkshops } from "@/lib/catalog";
 
-const BASE = "https://asquared-events.com";
+export const revalidate = 3600;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/work", "/services", "/about", "/journal", "/contact", "/legal"].map(
+  const now = new Date();
+  const core = ["", "/learning", "/consulting", "/events", "/founders-desk", "/workshops", "/enquire"].map(
     (path) => ({
-      url: `${BASE}${path}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
+      url: `${SITE_URL}${path}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
       priority: path === "" ? 1 : 0.8,
     })
   );
-
-  const work = caseStudies.map((c) => ({
-    url: `${BASE}/work/${c.slug}`,
-    lastModified: new Date(),
+  const legal = ["/privacy", "/legal"].map((path) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: now,
     changeFrequency: "yearly" as const,
-    priority: 0.6,
+    priority: 0.2,
   }));
 
-  const journal = posts.map((p) => ({
-    url: `${BASE}/journal/${p.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "yearly" as const,
-    priority: 0.5,
-  }));
-
-  return [...staticRoutes, ...work, ...journal];
+  const workshops = getUpcomingWorkshops();
+  const reflections = getReflections();
+  return [
+    ...core,
+    ...workshops.map((w) => ({
+      url: `${SITE_URL}/workshops/${w.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
+    ...reflections.map((r) => ({
+      url: `${SITE_URL}/founders-desk/${r.slug}`,
+      lastModified: new Date(r.date),
+      changeFrequency: "yearly" as const,
+      priority: 0.5,
+    })),
+    ...legal,
+  ];
 }
