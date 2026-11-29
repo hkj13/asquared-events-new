@@ -5,12 +5,14 @@ import WorkshopCard from "@/components/WorkshopCard";
 import { ArrowLink, EnquiryBanner, SectionHeading, Watermark } from "@/components/ui";
 import { HOME, METRICS, PILLARS, FOUNDER } from "@/lib/content";
 import { MEDIA } from "@/lib/media";
-import { getFeaturedReflection, getUpcomingWorkshops } from "@/lib/store";
+import { getFeaturedReflection, getUpcomingWorkshops } from "@/lib/catalog";
 
-export const dynamic = "force-dynamic";
+// Re-render hourly so past workshops drop off the showcase.
+export const revalidate = 3600;
 
-export default async function Home() {
-  const [upcoming, featured] = await Promise.all([getUpcomingWorkshops(3), getFeaturedReflection()]);
+export default function Home() {
+  const upcoming = getUpcomingWorkshops(3);
+  const featured = getFeaturedReflection();
 
   return (
     <>

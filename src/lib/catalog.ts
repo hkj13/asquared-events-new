@@ -1,16 +1,20 @@
 import type { Reflection, Workshop } from "./types";
 
-/* Starter content for the admin-managed collections. Used until the admin
- * dashboard saves its first change (after which the store is the source of
- * truth). Dates, prices and seat counts below are SAMPLE values: review and
- * edit them in /admin before go-live. */
+/* Workshops & Founder's Desk content.
+ *
+ * To add a workshop or reflection, add an entry below and redeploy. Workshops
+ * whose date has passed drop off the "Upcoming" listings automatically
+ * (pages revalidate hourly).
+ *
+ * NOTE: the dates, fees and seat counts of the workshops below are SAMPLE
+ * values. Confirm them before go-live. */
 
 const TRAINER_BIO =
   "Archana Chandrasekar is the founder of Asquared & Co. An internationally trained facilitator and certified PoSH trainer, she has trained more than 15,000 professionals and leaders since 2013 and designed 20+ behavioural programmes used by MNCs, colleges and institutes across India and abroad.";
 
-export const SEED_WORKSHOPS: Workshop[] = [
+export const WORKSHOPS: Workshop[] = [
   {
-    id: "seed-ws-1",
+    id: "ws-1",
     slug: "magic-book-club-december-circle",
     title: "The Magic Book Club · December Circle",
     format: "Book Club",
@@ -43,7 +47,7 @@ export const SEED_WORKSHOPS: Workshop[] = [
     registrationOpen: true,
   },
   {
-    id: "seed-ws-2",
+    id: "ws-2",
     slug: "executive-presence-masterclass",
     title: "Executive Presence & Strategic Communication",
     format: "Masterclass",
@@ -77,7 +81,7 @@ export const SEED_WORKSHOPS: Workshop[] = [
     registrationOpen: true,
   },
   {
-    id: "seed-ws-3",
+    id: "ws-3",
     slug: "posh-internal-committee-readiness",
     title: "PoSH Internal Committee Readiness Workshop",
     format: "Workshop",
@@ -112,9 +116,9 @@ export const SEED_WORKSHOPS: Workshop[] = [
   },
 ];
 
-export const SEED_REFLECTIONS: Reflection[] = [
+export const REFLECTIONS: Reflection[] = [
   {
-    id: "seed-rf-1",
+    id: "rf-1",
     slug: "the-human-behind-the-headcount",
     title: "The human behind the headcount",
     theme: "Human behaviour at work",
@@ -134,7 +138,7 @@ export const SEED_REFLECTIONS: Reflection[] = [
     ],
   },
   {
-    id: "seed-rf-2",
+    id: "rf-2",
     slug: "agility-is-a-learning-habit",
     title: "Agility is a learning habit, not a personality trait",
     theme: "Leadership agility",
@@ -153,7 +157,7 @@ export const SEED_REFLECTIONS: Reflection[] = [
     ],
   },
   {
-    id: "seed-rf-3",
+    id: "rf-3",
     slug: "resilient-cultures-are-built-in-small-rooms",
     title: "Resilient cultures are built in small rooms",
     theme: "Building resilient cultures",
@@ -173,7 +177,7 @@ export const SEED_REFLECTIONS: Reflection[] = [
     ],
   },
   {
-    id: "seed-rf-4",
+    id: "rf-4",
     slug: "how-the-magic-book-club-began",
     title: "How the Magic Book Club began",
     theme: "Community",
@@ -192,3 +196,35 @@ export const SEED_REFLECTIONS: Reflection[] = [
     ],
   },
 ];
+
+/* ---------- Lookups ---------- */
+
+export function todayIST() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+}
+
+const byStart = (a: Workshop, b: Workshop) =>
+  (a.date + a.startTime).localeCompare(b.date + b.startTime);
+
+export function getUpcomingWorkshops(limit?: number) {
+  const today = todayIST();
+  const list = WORKSHOPS.filter((w) => w.published && w.date >= today).sort(byStart);
+  return limit ? list.slice(0, limit) : list;
+}
+
+export function getWorkshop(slug: string) {
+  return WORKSHOPS.find((w) => w.slug === slug && w.published) ?? null;
+}
+
+export function getReflections() {
+  return REFLECTIONS.filter((r) => r.published).sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export function getReflection(slug: string) {
+  return getReflections().find((r) => r.slug === slug) ?? null;
+}
+
+export function getFeaturedReflection() {
+  const list = getReflections();
+  return list.find((r) => r.featured) ?? list[0] ?? null;
+}

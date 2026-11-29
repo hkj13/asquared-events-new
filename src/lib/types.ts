@@ -10,8 +10,8 @@ export type WorkshopFormat = (typeof WORKSHOP_FORMATS)[number];
 export const WORKSHOP_MODES = ["In-person", "Virtual", "Hybrid"] as const;
 export type WorkshopMode = (typeof WORKSHOP_MODES)[number];
 
-/* A public-facing workshop, masterclass or ticketed gathering. Managed from
- * the admin dashboard; feeds the Home "Upcoming" showcase and /workshops. */
+/* A public-facing workshop, masterclass or ticketed gathering. Defined in
+ * src/lib/catalog.ts; feeds the Home "Upcoming" showcase and /workshops. */
 export type Workshop = {
   id: string;
   slug: string;
@@ -25,7 +25,7 @@ export type Workshop = {
   location: string;
   price: number; // INR per seat, 0 = free
   seatsTotal: number;
-  seatsBooked: number;
+  seatsBooked: number; // update as seats are confirmed
   takeaways: string[];
   audience: string[]; // "Who it's for" / targets
   prerequisites: string[];
@@ -50,40 +50,4 @@ export type Reflection = {
   body: string[];
   featured: boolean;
   published: boolean;
-};
-
-export type Enquiry = {
-  id: string;
-  createdAt: string;
-  fullName: string;
-  email: string;
-  phone: string;
-  organization: string;
-  city: string;
-  category: string;
-  requirement: string;
-  timeline: string;
-  budget: string;
-  message: string;
-  desk: string;
-  priority: boolean;
-  emailed: boolean;
-};
-
-export type RegistrationStatus = "confirmed" | "paid" | "reserved" | "pending";
-
-export type Registration = {
-  id: string;
-  createdAt: string;
-  workshopSlug: string;
-  workshopTitle: string;
-  name: string;
-  email: string;
-  phone: string;
-  organization: string;
-  seats: number;
-  amount: number; // INR total
-  status: RegistrationStatus;
-  orderId?: string;
-  paymentId?: string;
 };

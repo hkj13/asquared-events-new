@@ -3,7 +3,7 @@ import { LegalDoc } from "@/components/LegalDoc";
 
 export const metadata: Metadata = {
   title: "Terms & Credits",
-  description: "Terms of use, workshop registration terms, image usage and intellectual property for Asquared & Co.",
+  description: "Terms of use, workshop registrations, image usage and intellectual property for Asquared & Co.",
 };
 
 const sections = [
@@ -16,12 +16,10 @@ const sections = [
   },
   {
     id: "registrations",
-    heading: "Workshop registrations & payments",
+    heading: "Workshop registrations",
     body: [
-      "Seats are confirmed once registration is complete and, for paid programmes, once payment has been successfully processed. Online payments are processed securely by Razorpay; Asquared & Co. does not store your card or bank details.",
-      "Seat reservations made before online payment is available are held subject to payment confirmation by our team.",
-      "If you are unable to attend, write to us at least 72 hours before the session to transfer your seat to a colleague or to a future date. Where Asquared & Co. reschedules or cancels a programme, registered participants may transfer to the new date or receive a full refund to the original payment method.",
-      "Session schedules, facilitators and venues may change for reasons beyond our control; registered participants will be informed by email.",
+      "Seat requests made through this website are confirmed personally by our team, who will share joining details and, for paid programmes, payment instructions. A seat is held once our team has confirmed it.",
+      "Session schedules, facilitators and venues may occasionally change; registered participants will be informed directly.",
     ],
   },
   {

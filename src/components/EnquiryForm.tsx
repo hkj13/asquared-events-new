@@ -14,15 +14,9 @@ import {
   validateEnquiry,
   type EnquiryInput,
 } from "@/lib/enquiry";
-import { CONTACT, whatsappLink } from "@/lib/site";
+import { whatsappLink } from "@/lib/site";
 
 type Errors = Partial<Record<keyof EnquiryInput, string>>;
-type Status =
-  | { kind: "idle" }
-  | { kind: "sending" }
-  | { kind: "sent"; reference: string; desk: string; acknowledged: boolean }
-  | { kind: "fallback"; message: string }
-  | { kind: "error"; message: string };
 
 function compose(d: EnquiryInput) {
   return [
@@ -40,6 +34,16 @@ function compose(d: EnquiryInput) {
   ].join("\n");
 }
 
+/* Routed email: sent to the division's inbox, subject tagged with the desk. */
+function routedMail(d: EnquiryInput) {
+  if (!isCategory(d.category)) return "";
+  const r = ROUTING[d.category];
+  const subject = `${r.priority ? "[PRIORITY] " : ""}[${r.desk}] ${categoryLabel(d.category)} enquiry: ${
+    d.requirement
+  } · ${d.organization || d.fullName}`;
+  return `mailto:${r.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(compose(d))}`;
+}
+
 export default function EnquiryForm({ service, need }: { service?: string; need?: string }) {
   const initialCategory = service && isCategory(service) ? service : "";
   const initialNeed =
@@ -52,9 +56,7 @@ export default function EnquiryForm({ service, need }: { service?: string; need?
   });
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof EnquiryInput, boolean>>>({});
-  const [status, setStatus] = useState<Status>({ kind: "idle" });
-  const [honeypot, setHoneypot] = useState("");
-  const startedAt = useRef(Date.now());
+  const [ready, setReady] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
   const set = <K extends keyof EnquiryInput>(k: K, v: EnquiryInput[K]) => {
@@ -73,7 +75,7 @@ export default function EnquiryForm({ service, need }: { service?: string; need?
 
   const err = (k: keyof EnquiryInput) => (touched[k] ? errors[k] : undefined);
 
-  async function onSubmit(e: React.FormEvent) {
+  function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     const v = validateEnquiry(data);
     setErrors(v);
@@ -83,64 +85,40 @@ export default function EnquiryForm({ service, need }: { service?: string; need?
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    setStatus({ kind: "sending" });
-    try {
-      const res = await fetch("/api/enquire", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, website: honeypot, elapsed: Date.now() - startedAt.current }),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (res.ok && json.ok) {
-        setStatus({ kind: "sent", reference: json.reference, desk: json.desk, acknowledged: !!json.acknowledged });
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (json.fallback) {
-        setStatus({ kind: "fallback", message: json.error });
-      } else if (json.errors) {
-        setErrors(json.errors);
-        setStatus({ kind: "error", message: "Please review the highlighted fields." });
-      } else {
-        setStatus({ kind: "fallback", message: json.error || "Something went wrong." });
-      }
-    } catch {
-      setStatus({ kind: "fallback", message: "We couldn't reach the server." });
-    }
+    setReady(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.location.href = routedMail(data);
   }
 
-  if (status.kind === "sent") {
+  if (ready && isCategory(data.category)) {
+    const r = ROUTING[data.category];
     return (
       <div className="border border-divider bg-card p-8 md:p-12" role="status">
-        <p className="eyebrow">Enquiry received</p>
+        <p className="eyebrow">Your enquiry is ready</p>
         <h2 className="mt-4 font-serif text-4xl font-medium text-ink">Thank you, {data.fullName.split(" ")[0]}.</h2>
         <p className="mt-5 max-w-lg leading-relaxed text-slate">
-          Your enquiry has been routed to our <strong className="text-ink">{status.desk}</strong>. A member
-          of the team will respond within two working days
-          {status.acknowledged ? (
-            <>
-              . A confirmation has been sent to <span className="text-ink">{data.email}</span>.
-            </>
-          ) : (
-            "."
-          )}
+          Your enquiry is addressed to our <strong className="text-ink">{r.desk}</strong>
+          {r.priority ? ", for personal review by the founder" : ""}. Your email app should have opened
+          with everything pre-filled; just press send. A member of the team will respond within two
+          working days.
         </p>
-        <p className="mt-6 text-sm text-slate">
-          Reference: <span className="font-mono text-ink">{status.reference}</span>
-        </p>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <Link href="/" className="btn-primary">
-            Back to Home
-          </Link>
-          <Link href="/workshops" className="btn-outline">
-            Browse Workshops
-          </Link>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href={routedMail(data)} className="btn-primary">
+            Open Email Again
+          </a>
+          <a href={whatsappLink(compose(data))} target="_blank" rel="noopener noreferrer" className="btn-outline">
+            Send on WhatsApp Instead
+          </a>
         </div>
+        <button type="button" onClick={() => setReady(false)} className="link-underline mt-8 text-sm text-slate">
+          Edit my enquiry
+        </button>
       </div>
     );
   }
 
   const cat = isCategory(data.category) ? data.category : null;
   const routing = cat ? ROUTING[cat] : null;
-  const summary = compose(data);
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="relative border border-divider bg-card">
@@ -290,14 +268,6 @@ export default function EnquiryForm({ service, need }: { service?: string; need?
           </Field>
         </div>
 
-        {/* Honeypot: hidden from people, tempting to bots */}
-        <div className="absolute -left-[9999px]" aria-hidden>
-          <label>
-            Website
-            <input tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
-          </label>
-        </div>
-
         <div className="md:col-span-2">
           <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-slate">
             <input
@@ -328,38 +298,13 @@ export default function EnquiryForm({ service, need }: { service?: string; need?
         </div>
       </div>
 
-      {status.kind === "error" && (
-        <p className="mx-6 mb-4 border-l-2 border-[#9B2C2C] bg-[#FBF1F1] px-4 py-3 text-sm text-[#7A2121] md:mx-10" role="alert">
-          {status.message}
-        </p>
-      )}
-
-      {status.kind === "fallback" && (
-        <div className="mx-6 mb-6 border border-champagne/60 bg-champagne-soft/40 p-5 text-sm text-ink md:mx-10" role="alert">
-          <p className="font-medium">Our online enquiry desk is temporarily unavailable.</p>
-          <p className="mt-1 text-slate">
-            Your details are ready to send. Choose an option below and nothing will be lost.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <a
-              className="btn-primary !py-2.5"
-              href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(
-                `Enquiry · ${categoryLabel(data.category)} · ${data.fullName}`
-              )}&body=${encodeURIComponent(summary)}`}
-            >
-              Send by Email
-            </a>
-            <a className="btn-outline !py-2.5" href={whatsappLink(summary)} target="_blank" rel="noopener noreferrer">
-              Send on WhatsApp
-            </a>
-          </div>
-        </div>
-      )}
-
       <div className="border-t border-divider px-6 py-6 md:px-10">
-        <button type="submit" className="btn-primary w-full md:w-auto md:min-w-[260px]" disabled={status.kind === "sending"}>
-          {status.kind === "sending" ? "Submitting…" : "Submit Enquiry"}
+        <button type="submit" className="btn-primary w-full md:w-auto md:min-w-[260px]">
+          Submit Enquiry
         </button>
+        <p className="mt-3 text-xs text-slate">
+          Submitting opens your email app with the enquiry pre-filled and addressed to the right team.
+        </p>
       </div>
     </form>
   );

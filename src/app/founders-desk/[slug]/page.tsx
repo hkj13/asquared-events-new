@@ -4,20 +4,22 @@ import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
 import { EnquiryBanner } from "@/components/ui";
 import { formatDate } from "@/lib/format";
-import { getReflection, getReflections } from "@/lib/store";
+import { getReflection, getReflections } from "@/lib/catalog";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return getReflections().map((r) => ({ slug: r.slug }));
+}
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const r = await getReflection(params.slug);
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+  const r = getReflection(params.slug);
   if (!r) return {};
   return { title: r.title, description: r.excerpt };
 }
 
-export default async function ReflectionPage({ params }: { params: { slug: string } }) {
-  const r = await getReflection(params.slug);
+export default function ReflectionPage({ params }: { params: { slug: string } }) {
+  const r = getReflection(params.slug);
   if (!r) notFound();
-  const all = await getReflections();
+  const all = getReflections();
   const idx = all.findIndex((x) => x.slug === r.slug);
   const next = all.length > 1 ? all[(idx + 1) % all.length] : null;
 

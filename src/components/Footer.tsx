@@ -1,13 +1,8 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { NAV, CONTACT, BRAND, ENQUIRE_HREF } from "@/lib/site";
 
 export default function Footer() {
-  const pathname = usePathname();
-  if (pathname.startsWith("/admin")) return null;
   const year = new Date().getFullYear();
 
   return (

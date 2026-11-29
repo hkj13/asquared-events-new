@@ -1,7 +1,7 @@
 import { MEDIA } from "./media";
 
-/* Static page copy for Asquared & Co. Dynamic content (workshops, Founder's
- * Desk reflections) lives in the store and is edited from /admin. */
+/* Static page copy for Asquared & Co. Workshops and Founder's Desk
+ * reflections live in src/lib/catalog.ts. */
 
 export const HOME = {
   headline: "People. Possibilities. Progress.",
