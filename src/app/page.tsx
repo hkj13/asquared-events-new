@@ -1,214 +1,200 @@
-import Image from "next/image";
 import Link from "next/link";
-import Hero from "@/components/home/Hero";
-import ServicesList from "@/components/home/ServicesList";
-import WorkCard from "@/components/WorkCard";
-import Testimonials from "@/components/Testimonials";
-import Marquee from "@/components/Marquee";
+import Photo from "@/components/Photo";
 import Reveal from "@/components/Reveal";
-import AnimatedText from "@/components/AnimatedText";
-import MagicBookClub from "@/components/MagicBookClub";
-import Reach from "@/components/Reach";
-import Recognitions from "@/components/Recognitions";
-import { caseStudies, stats, approach } from "@/lib/data";
+import WorkshopCard from "@/components/WorkshopCard";
+import { ArrowLink, EnquiryBanner, SectionHeading, Watermark } from "@/components/ui";
+import { HOME, METRICS, PILLARS, FOUNDER } from "@/lib/content";
+import { MEDIA } from "@/lib/media";
+import { getFeaturedReflection, getUpcomingWorkshops } from "@/lib/store";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const [upcoming, featured] = await Promise.all([getUpcomingWorkshops(3), getFeaturedReflection()]);
+
   return (
     <>
-      <Hero />
-
-      <Marquee
-        items={[
-          "Corporate Events",
-          "Leadership Offsites",
-          "Virtual & Hybrid",
-          "Behavioural Training",
-          "Brand Activations",
-          "Celebrations",
-        ]}
-        className="border-y border-ink/15 bg-paper py-6"
-      />
-
-      {/* Manifesto */}
-      <section className="mx-auto max-w-edge px-5 py-24 md:px-10 md:py-36">
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-3">
+      {/* A. Hero */}
+      <section className="relative overflow-hidden">
+        <Watermark className="absolute -left-24 top-24 hidden h-auto w-[640px] opacity-[0.035] md:block" />
+        <div className="relative mx-auto grid max-w-edge gap-12 px-5 pb-20 pt-32 md:grid-cols-12 md:px-10 md:pb-28 md:pt-40">
+          <div className="md:col-span-7 md:self-center">
             <Reveal>
-              <p className="eyebrow text-gold-deep">(Who we are)</p>
-            </Reveal>
-          </div>
-          <div className="md:col-span-9">
-            <AnimatedText
-              text="We started in a training room, not a banquet hall, which is why we care less about the chandelier and more about what people carry home."
-              className="font-display text-3xl font-light leading-[1.15] tracking-tight text-ink sm:text-4xl md:text-[2.9rem]"
-            />
-            <Reveal delay={0.2}>
-              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink/70">
-                Asquared is a studio built on a stubborn belief: education and
-                entertainment belong in the same room. That thinking runs through
-                everything, a global product launch, a factory-floor PoSH session, a
-                fiftieth birthday. Different rooms, same obsession with the outcome.
+              <p className="eyebrow flex items-center gap-4">
+                <span className="inline-block h-px w-10 bg-champagne" aria-hidden />
+                Asquared &amp; Co. · Founded by Archana Chandrasekar
               </p>
             </Reveal>
+            <Reveal delay={0.08}>
+              <h1 className="h-display mt-8 text-[3.4rem] leading-[0.98] sm:text-7xl lg:text-[6.2rem]">
+                People.
+                <br />
+                <span className="italic text-champagne-deep">Possibilities.</span>
+                <br />
+                Progress.
+              </h1>
+            </Reveal>
+            <Reveal delay={0.16}>
+              <p className="mt-8 max-w-xl text-lg leading-relaxed text-slate md:text-xl">{HOME.subheadline}</p>
+            </Reveal>
+            <Reveal delay={0.24}>
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+                <Link href="#services" className="btn-primary">
+                  Explore Services
+                </Link>
+                <Link href="/enquire" className="btn-outline">
+                  Get in Touch
+                </Link>
+              </div>
+            </Reveal>
           </div>
+
+          <Reveal delay={0.12} className="md:col-span-5">
+            <div className="relative">
+              <div className="absolute -right-3 -top-3 hidden h-full w-full border border-champagne/50 md:block" aria-hidden />
+              <Photo
+                media={MEDIA.hero}
+                alt="Archana Chandrasekar, founder of Asquared & Co."
+                priority
+                sizes="(max-width: 768px) 100vw, 40vw"
+                className="aspect-[4/5] w-full"
+              />
+            </div>
+            <p className="mt-4 text-xs uppercase tracking-[0.2em] text-slate">
+              Archana Chandrasekar · Founder
+            </p>
+          </Reveal>
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="border-y border-ink/15 bg-ink text-cream">
-        <div className="mx-auto grid max-w-edge grid-cols-2 divide-x divide-cream/10 md:grid-cols-4 md:px-0">
-          {stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 0.08}>
-              <div className="px-5 py-12 md:px-8 md:py-16">
-                <p className="font-display text-4xl font-normal text-gold-soft md:text-6xl">
-                  {s.value}
-                </p>
-                <p className="mt-3 text-xs leading-relaxed text-cream/60 md:text-sm">
-                  {s.label}
-                </p>
+      {/* B. Founder credibility metric bar */}
+      <section aria-label="Founder credentials" className="border-y border-divider bg-card">
+        <div className="mx-auto grid max-w-edge divide-y divide-divider px-5 md:grid-cols-3 md:divide-x md:divide-y-0 md:px-10">
+          {METRICS.map((m, i) => (
+            <Reveal key={m.label} delay={i * 0.06}>
+              <div className="py-9 md:px-8 md:py-12 md:first:pl-0">
+                <p className="eyebrow">{m.label}</p>
+                <p className="mt-3 font-serif text-3xl font-medium leading-tight text-ink md:text-[2.1rem]">{m.value}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate">{m.detail}</p>
               </div>
             </Reveal>
           ))}
         </div>
       </section>
 
-      {/* Services */}
-      <section className="mx-auto max-w-edge px-5 py-24 md:px-10 md:py-36">
-        <div className="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end">
-          <div>
-            <Reveal>
-              <p className="eyebrow text-gold-deep">(What we do)</p>
-            </Reveal>
-            <AnimatedText
-              text="Six disciplines, one standard."
-              className="mt-5 font-display text-4xl font-normal leading-none tracking-tight text-ink md:text-6xl"
-            />
-          </div>
-          <Reveal delay={0.2}>
-            <Link href="/services" className="group inline-flex items-center gap-3 text-ink">
-              <span className="link-underline">All services</span>
-              <span className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
-            </Link>
-          </Reveal>
-        </div>
-        <ServicesList />
-      </section>
-
-      {/* Selected work */}
-      <section className="bg-paper py-24 md:py-36">
-        <div className="mx-auto max-w-edge px-5 md:px-10">
-          <div className="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end">
-            <div>
-              <Reveal>
-                <p className="eyebrow text-gold-deep">(Selected work)</p>
-              </Reveal>
-              <AnimatedText
-                text="A few rooms we're proud of."
-                className="mt-5 font-display text-4xl font-normal leading-none tracking-tight text-ink md:text-6xl"
-              />
-            </div>
-            <Reveal delay={0.2}>
-              <Link href="/work" className="group inline-flex items-center gap-3 text-ink">
-                <span className="link-underline">View all case studies</span>
-                <span className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+      {/* C. The three pillar divisions */}
+      <section id="services" className="section scroll-mt-20">
+        <SectionHeading
+          eyebrow="Three divisions, one standard"
+          title="An integrated platform for people and organizations."
+          intro="Learning builds capability. Consulting builds the architecture that sustains it. Events build the community that makes it stick."
+        />
+        <div className="mt-16 grid gap-6 md:grid-cols-3">
+          {PILLARS.map((p, i) => (
+            <Reveal key={p.key} delay={i * 0.08}>
+              <Link
+                href={p.href}
+                className="group flex h-full flex-col border border-divider bg-card transition-colors duration-300 hover:border-champagne"
+              >
+                <Photo media={p.media} sizes="(max-width: 768px) 100vw, 33vw" className="aspect-[4/3] w-full" />
+                <div className="flex flex-1 flex-col p-7">
+                  <span className="font-serif text-sm italic text-champagne-deep">0{i + 1}</span>
+                  <h3 className="mt-2 font-serif text-3xl font-medium text-ink">{p.name}</h3>
+                  <dl className="mt-6 space-y-4 border-t border-divider pt-6 text-sm">
+                    <div>
+                      <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-slate/80">
+                        Strategic focus
+                      </dt>
+                      <dd className="mt-1 text-ink">{p.focus}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-slate/80">
+                        Core deliverable
+                      </dt>
+                      <dd className="mt-1 text-ink">{p.deliverable}</dd>
+                    </div>
+                  </dl>
+                  <span className="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-medium text-ink">
+                    <span className="link-underline">Explore {p.name.split(" ")[1]}</span>
+                    <span className="text-champagne transition-transform duration-300 group-hover:translate-x-1" aria-hidden>
+                      &rarr;
+                    </span>
+                  </span>
+                </div>
               </Link>
             </Reveal>
-          </div>
-
-          <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
-            {caseStudies.slice(0, 2).map((study, i) => (
-              <Reveal key={study.slug} delay={i * 0.1} className={i === 1 ? "md:mt-24" : ""}>
-                <WorkCard study={study} priority={i === 0} />
-              </Reveal>
-            ))}
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* Magic Book Club */}
-      <MagicBookClub />
+      {/* D. Upcoming events showcase */}
+      <section className="border-y border-divider bg-card/60">
+        <div className="section">
+          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+            <SectionHeading
+              eyebrow="Upcoming"
+              title="Workshops, masterclasses & gatherings."
+              intro="Public programmes and community circles open for registration."
+            />
+            <Reveal>
+              <ArrowLink href="/workshops">View all programmes</ArrowLink>
+            </Reveal>
+          </div>
+          {upcoming.length > 0 ? (
+            <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {upcoming.map((w, i) => (
+                <Reveal key={w.id} delay={i * 0.08}>
+                  <WorkshopCard w={w} showImage={false} />
+                </Reveal>
+              ))}
+            </div>
+          ) : (
+            <Reveal>
+              <div className="mt-14 border border-divider bg-card p-10 text-center">
+                <p className="font-serif text-2xl text-ink">New dates are being finalised.</p>
+                <p className="mt-3 text-slate">
+                  Register your interest and we&rsquo;ll let you know when the next cohort opens.
+                </p>
+                <Link href="/enquire?service=learning&need=Public%20Workshop%20%2F%20Masterclass%20Seat" className="btn-outline mt-7">
+                  Register Interest
+                </Link>
+              </div>
+            </Reveal>
+          )}
+        </div>
+      </section>
 
-      {/* Founder feature */}
-      <section className="mx-auto max-w-edge px-5 py-24 md:px-10 md:py-36">
+      {/* E. Founder's Desk preview */}
+      <section className="section">
         <div className="grid items-center gap-12 md:grid-cols-12">
           <Reveal className="md:col-span-5">
-            <div className="relative aspect-[4/5] overflow-hidden bg-sand">
-              <Image
-                src="/images/FounderPortrait.jpg"
-                alt="Archana Chandrasekar, founder of Asquared Events"
-                fill
-                sizes="(max-width: 768px) 100vw, 40vw"
-                className="object-cover object-[center_top]"
-              />
-            </div>
+            <Photo media={MEDIA.founderPreview} sizes="(max-width: 768px) 100vw, 40vw" className="aspect-[4/5] w-full" />
           </Reveal>
           <div className="md:col-span-6 md:col-start-7">
             <Reveal>
-              <p className="eyebrow text-gold-deep">(The founder)</p>
-            </Reveal>
-            <AnimatedText
-              text="Archana Chandrasekar"
-              className="mt-5 font-display text-4xl font-normal leading-tight tracking-tight text-ink md:text-5xl"
-            />
-            <Reveal delay={0.15}>
-              <p className="mt-6 text-lg leading-relaxed text-ink/70">
-                From the quiet streets of Madurai to boardrooms across India, Archana&rsquo;s
-                path began by accident, a customer-support executive asked to train a batch
-                of new hires. She never went back to the desk.
+              <p className="eyebrow">From the Founder&rsquo;s Desk</p>
+              <span className="mt-6 block font-serif text-7xl leading-none text-champagne" aria-hidden>
+                &ldquo;
+              </span>
+              <blockquote className="-mt-6 font-serif text-3xl font-medium italic leading-snug text-ink md:text-[2.6rem]">
+                {featured?.quote || FOUNDER.philosophy}
+              </blockquote>
+              <p className="mt-6 text-sm text-slate">
+                Archana Chandrasekar{featured ? <>, on <span className="text-ink">{featured.theme.toLowerCase()}</span></> : null}
               </p>
             </Reveal>
-            <Reveal delay={0.25}>
-              <p className="mt-5 text-lg leading-relaxed text-ink/70">
-                A decade on, she has trained 15,000+ people across India, built a reading
-                community of 50+ members, grown a 7,000-strong YouTube audience, and stepped
-                onto stages from Chennai to abroad, an internationally trained facilitator and
-                certified PoSH trainer who still believes learning should feel like joy.
-              </p>
-            </Reveal>
-            <Reveal delay={0.35}>
-              <Link href="/about" className="group mt-9 inline-flex items-center gap-3 text-ink">
-                <span className="link-underline">Read the studio story</span>
-                <span className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
-              </Link>
+            <Reveal delay={0.1}>
+              <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4">
+                {featured && <ArrowLink href={`/founders-desk/${featured.slug}`}>Read the full reflection</ArrowLink>}
+                <ArrowLink href="/founders-desk">Visit the Founder&rsquo;s Desk</ArrowLink>
+              </div>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Reach */}
-      <Reach />
-
-      {/* Approach */}
-      <section className="border-y border-ink/15 bg-paper py-24 md:py-36">
-        <div className="mx-auto max-w-edge px-5 md:px-10">
-          <Reveal>
-            <p className="eyebrow text-gold-deep">(How we work)</p>
-          </Reveal>
-          <AnimatedText
-            text="No two briefs are the same. The method is."
-            className="mt-5 max-w-3xl font-display text-4xl font-normal leading-tight tracking-tight text-ink md:text-6xl"
-          />
-          <div className="mt-16 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-4">
-            {approach.map((step, i) => (
-              <Reveal key={step.no} delay={i * 0.08}>
-                <div className="border-t border-gold/40 pt-5">
-                  <span className="font-mono text-sm text-gold-deep">{step.no}</span>
-                  <h3 className="mt-4 font-display text-xl font-medium text-ink">{step.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/65">{step.body}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Recognitions */}
-      <Recognitions />
-
-      {/* Testimonials */}
-      <section className="mx-auto max-w-edge px-5 py-24 md:px-10 md:py-36">
-        <Testimonials />
-      </section>
+      {/* F. Global enquiry CTA banner */}
+      <EnquiryBanner />
     </>
   );
 }

@@ -1,86 +1,53 @@
 import type { Metadata } from "next";
-import PageHeader from "@/components/PageHeader";
-import Reveal from "@/components/Reveal";
-import { CONTACT } from "@/lib/site";
+import { LegalDoc } from "@/components/LegalDoc";
 
 export const metadata: Metadata = {
-  title: "Disclaimer & Credits",
-  description:
-    "Disclaimer, image usage, intellectual property and copyright information for Asquared Events.",
+  title: "Terms & Credits",
+  description: "Terms of use, workshop registration terms, image usage and intellectual property for Asquared & Co.",
 };
 
 const sections = [
   {
+    id: "use",
+    heading: "Use of this website",
+    body: [
+      "This website is operated by Asquared & Co. Content is provided for general information about our learning, consulting and event services and does not constitute professional, legal or compliance advice for any specific situation.",
+    ],
+  },
+  {
+    id: "registrations",
+    heading: "Workshop registrations & payments",
+    body: [
+      "Seats are confirmed once registration is complete and, for paid programmes, once payment has been successfully processed. Online payments are processed securely by Razorpay; Asquared & Co. does not store your card or bank details.",
+      "Seat reservations made before online payment is available are held subject to payment confirmation by our team.",
+      "If you are unable to attend, write to us at least 72 hours before the session to transfer your seat to a colleague or to a future date. Where Asquared & Co. reschedules or cancels a programme, registered participants may transfer to the new date or receive a full refund to the original payment method.",
+      "Session schedules, facilitators and venues may change for reasons beyond our control; registered participants will be informed by email.",
+    ],
+  },
+  {
+    id: "images",
     heading: "Photography & image usage",
     body: [
-      "The photographs on this website are drawn from Asquared Events' own programmes, training sessions, community meets and celebrations. They are shared to represent the nature of our work, with the consent of the people and organisations involved.",
-      "If you appear in a photograph and would prefer it not be used, write to us and we will remove it promptly, no questions asked.",
+      "Photographs on this website are drawn from Asquared & Co.'s own programmes, training sessions, community meets and events, and are shared with the consent of those involved. If you appear in a photograph and would prefer it not be used, write to us and we will remove it promptly.",
     ],
   },
   {
-    heading: "Name, logo & content",
+    id: "ip",
+    heading: "Name, monogram & content",
     body: [
-      "\u201CAsquared\u201D, \u201CAsquared Events\u201D, the Asquared monogram and all original text, design and imagery on this site are the intellectual property of Asquared Events and may not be reproduced without written permission.",
-      "The Magic Book Club is a community initiative of Asquared Events.",
-    ],
-  },
-  {
-    heading: "Third-party marks",
-    body: [
-      "Names of clients, partners, events, colleges, companies and platforms referenced on this site remain the property of their respective owners. Any such reference is for identification and descriptive purposes only and does not imply endorsement.",
-    ],
-  },
-  {
-    heading: "Case studies & figures",
-    body: [
-      "Case studies describe real categories of work delivered by the studio. Specific client identities are kept confidential, and figures such as audience sizes, ratings and outcomes are indicative and rounded.",
-    ],
-  },
-  {
-    heading: "Contact",
-    body: [
-      "Questions about anything on this page, including image removal requests, can be sent to us any time.",
+      "“Asquared & Co.”, the AA monogram, and all original text, programme designs and imagery on this site are the intellectual property of Asquared & Co. and may not be reproduced without written permission. The Magic Book Club is a community initiative founded by Archana Chandrasekar.",
+      "Names of organizations, events and platforms referenced on this site remain the property of their respective owners and are used for identification only.",
     ],
   },
 ];
 
 export default function LegalPage() {
   return (
-    <>
-      <PageHeader
-        eyebrow="Disclaimer & credits"
-        title="The small print, in plain language."
-        intro="We would rather say this clearly than bury it. Here is how we use images, what belongs to whom, and how to reach us if something needs changing."
-      />
-
-      <div className="mx-auto max-w-3xl px-5 pb-28 md:px-10">
-        {sections.map((s, i) => (
-          <Reveal key={s.heading} delay={i * 0.05}>
-            <section className="border-t border-ink/15 py-8 md:py-10">
-              <h2 className="font-display text-2xl font-normal text-ink md:text-3xl">
-                {s.heading}
-              </h2>
-              <div className="mt-4 space-y-4">
-                {s.body.map((p, j) => (
-                  <p key={j} className="text-base leading-relaxed text-ink/70">
-                    {p}
-                  </p>
-                ))}
-              </div>
-            </section>
-          </Reveal>
-        ))}
-        <Reveal delay={0.1}>
-          <div className="mt-8 flex flex-col gap-2 border-t border-gold/40 pt-8 text-ink">
-            <a href={`mailto:${CONTACT.email}`} className="link-underline font-display text-xl">
-              {CONTACT.email}
-            </a>
-            <a href={`tel:${CONTACT.phoneRaw}`} className="link-underline text-ink/70">
-              {CONTACT.phone}
-            </a>
-          </div>
-        </Reveal>
-      </div>
-    </>
+    <LegalDoc
+      eyebrow="Terms & credits"
+      title="Terms, in plain language."
+      intro="How registrations work, what belongs to whom, and how to reach us if something needs changing."
+      sections={sections}
+    />
   );
 }
