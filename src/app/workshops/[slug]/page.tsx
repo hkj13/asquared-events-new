@@ -3,15 +3,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Photo from "@/components/Photo";
 import Reveal from "@/components/Reveal";
-import RegisterPanel from "@/components/RegisterPanel";
+import ReservePanel from "@/components/ReservePanel";
 import { formatDate, formatINR, formatTime, seatLabel, seatsLeft } from "@/lib/format";
-import { razorpayConfigured } from "@/lib/razorpay";
-import { getWorkshop, todayIST } from "@/lib/store";
+import { WORKSHOPS, getWorkshop, todayIST } from "@/lib/catalog";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const w = await getWorkshop(params.slug);
+export function generateStaticParams() {
+  return WORKSHOPS.filter((w) => w.published).map((w) => ({ slug: w.slug }));
+}
+
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+  const w = getWorkshop(params.slug);
   if (!w) return {};
   return {
     title: w.title,
@@ -20,8 +23,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default async function WorkshopDetail({ params }: { params: { slug: string } }) {
-  const w = await getWorkshop(params.slug);
+export default function WorkshopDetail({ params }: { params: { slug: string } }) {
+  const w = getWorkshop(params.slug);
   if (!w) notFound();
   const past = w.date < todayIST();
   const left = seatsLeft(w);
@@ -167,14 +170,7 @@ export default async function WorkshopDetail({ params }: { params: { slug: strin
           {/* Checkout */}
           <aside className="lg:col-span-4 lg:col-start-9">
             <div className="lg:sticky lg:top-28">
-              <RegisterPanel
-                slug={w.slug}
-                title={w.title}
-                price={w.price}
-                seatsLeft={past ? 0 : left}
-                open={!past && w.registrationOpen}
-                paymentsLive={razorpayConfigured()}
-              />
+              <ReservePanel w={w} past={past} />
             </div>
           </aside>
         </div>

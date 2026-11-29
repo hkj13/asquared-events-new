@@ -1,5 +1,6 @@
-/* Enquiry form schema, validation and routing (spec Page 6: Enquire).
- * Shared by the client form and the /api/enquire route. */
+/* Enquiry form schema, validation and routing (spec Page 6: Enquire). */
+
+import { CONTACT } from "./site";
 
 export const SERVICE_CATEGORIES = [
   { value: "learning", label: "Learning" },
@@ -60,24 +61,15 @@ export const BUDGETS = [
   "Yet to be defined",
 ];
 
-/* Automated routing logic. Recipients are configured via env vars on the
- * server; these labels are what the team (and the admin log) sees. */
-export const ROUTING: Record<
-  ServiceCategory,
-  { desk: string; priority: boolean; envKey: string }
-> = {
-  learning: { desk: "Training Desk", priority: false, envKey: "ROUTE_LEARNING_TO" },
-  consulting: {
-    desk: "Founder / Senior Advisory Review",
-    priority: true,
-    envKey: "ROUTE_CONSULTING_TO",
-  },
-  events: { desk: "Event Planning & Logistics", priority: false, envKey: "ROUTE_EVENTS_TO" },
-  partnerships: {
-    desk: "Founder's Office · Partnerships",
-    priority: true,
-    envKey: "ROUTE_PARTNERSHIPS_TO",
-  },
+/* Routing logic. Each division has its own desk and inbox; the email subject
+ * is tagged with the desk (and PRIORITY for founder review) so enquiries can
+ * be filtered on arrival. Point `email` at a dedicated inbox per division
+ * when available. */
+export const ROUTING: Record<ServiceCategory, { desk: string; priority: boolean; email: string }> = {
+  learning: { desk: "Training Desk", priority: false, email: CONTACT.email },
+  consulting: { desk: "Founder / Senior Advisory Review", priority: true, email: CONTACT.email },
+  events: { desk: "Event Planning & Logistics", priority: false, email: CONTACT.email },
+  partnerships: { desk: "Founder's Office · Partnerships", priority: true, email: CONTACT.email },
 };
 
 export type EnquiryInput = {

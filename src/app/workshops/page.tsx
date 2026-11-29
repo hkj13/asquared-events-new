@@ -5,9 +5,7 @@ import Reveal from "@/components/Reveal";
 import WorkshopCard from "@/components/WorkshopCard";
 import { EnquiryBanner } from "@/components/ui";
 import { WORKSHOP_FORMATS } from "@/lib/types";
-import { getUpcomingWorkshops } from "@/lib/store";
-
-export const dynamic = "force-dynamic";
+import { getUpcomingWorkshops } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Workshops & Registration",
@@ -15,8 +13,8 @@ export const metadata: Metadata = {
     "Public workshops, masterclasses and Magic Book Club circles by Asquared & Co. See dates, seat availability and register online.",
 };
 
-export default async function WorkshopsPage({ searchParams }: { searchParams: { format?: string } }) {
-  const all = await getUpcomingWorkshops();
+export default function WorkshopsPage({ searchParams }: { searchParams: { format?: string } }) {
+  const all = getUpcomingWorkshops();
   const formats = WORKSHOP_FORMATS.filter((f) => all.some((w) => w.format === f));
   const active = formats.find((f) => f === searchParams.format);
   const list = active ? all.filter((w) => w.format === active) : all;
@@ -79,12 +77,12 @@ export default async function WorkshopsPage({ searchParams }: { searchParams: { 
         <Reveal>
           <div className="mt-16 grid gap-8 border-t border-divider pt-10 text-sm text-slate md:grid-cols-3">
             <p>
-              <span className="block font-serif text-xl text-ink">Secure booking</span>
-              Payments are processed through Razorpay: UPI, cards, net banking and wallets.
+              <span className="block font-serif text-xl text-ink">Reserve in minutes</span>
+              Send a seat request by email or WhatsApp straight from the programme page.
             </p>
             <p>
-              <span className="block font-serif text-xl text-ink">Instant confirmation</span>
-              A receipt is issued on screen and by email as soon as your seat is confirmed.
+              <span className="block font-serif text-xl text-ink">Personal confirmation</span>
+              Our training desk confirms your seat and shares joining and payment details.
             </p>
             <p>
               <span className="block font-serif text-xl text-ink">For teams</span>

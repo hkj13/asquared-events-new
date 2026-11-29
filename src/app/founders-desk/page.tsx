@@ -6,9 +6,9 @@ import { EnquiryBanner, SectionHeading, Watermark } from "@/components/ui";
 import { BOOK_CLUB, FOUNDER } from "@/lib/content";
 import { MEDIA } from "@/lib/media";
 import { formatDate } from "@/lib/format";
-import { getReflections, getUpcomingWorkshops } from "@/lib/store";
+import { getReflections, getUpcomingWorkshops } from "@/lib/catalog";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Founder's Desk",
@@ -16,8 +16,9 @@ export const metadata: Metadata = {
     "Archana Chandrasekar, founder of Asquared & Co.: her journey, philosophy and reflections on human behaviour, leadership agility and resilient cultures, plus The Magic Book Club.",
 };
 
-export default async function FoundersDeskPage() {
-  const [reflections, upcoming] = await Promise.all([getReflections(), getUpcomingWorkshops()]);
+export default function FoundersDeskPage() {
+  const reflections = getReflections();
+  const upcoming = getUpcomingWorkshops();
   const [lead, ...rest] = reflections;
   const nextCircle = upcoming.find((w) => w.format === "Book Club");
 

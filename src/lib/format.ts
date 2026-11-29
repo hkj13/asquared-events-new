@@ -56,17 +56,3 @@ export function seatLabel(w: Pick<Workshop, "seatsTotal" | "seatsBooked" | "regi
   if (left <= 5) return `Only ${left} seat${left === 1 ? "" : "s"} left`;
   return `${left} of ${w.seatsTotal} seats available`;
 }
-
-export function slugify(s: string) {
-  return s
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[^\w\s-]/g, "")
-    .trim()
-    .replace(/[\s_-]+/g, "-")
-    .slice(0, 80);
-}
-
-export function newId(prefix: string) {
-  return `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
-}

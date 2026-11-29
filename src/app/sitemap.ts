@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
-import { getReflections, getUpcomingWorkshops } from "@/lib/store";
+import { getReflections, getUpcomingWorkshops } from "@/lib/catalog";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const core = ["", "/learning", "/consulting", "/events", "/founders-desk", "/workshops", "/enquire"].map(
     (path) => ({
@@ -21,7 +21,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.2,
   }));
 
-  const [workshops, reflections] = await Promise.all([getUpcomingWorkshops(), getReflections()]);
+  const workshops = getUpcomingWorkshops();
+  const reflections = getReflections();
   return [
     ...core,
     ...workshops.map((w) => ({

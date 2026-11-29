@@ -11,21 +11,21 @@ const sections = [
     id: "collect",
     heading: "What we collect",
     body: [
-      "When you submit an enquiry or register for a programme, we collect the details you provide: your name, email address, and optionally your phone number, organization, city, timeline, budget range and message. For paid registrations, payments are processed by Razorpay, which receives the information needed to complete the transaction. We never see or store your card or bank credentials.",
+      "When you send us an enquiry or a seat request, we receive the details you choose to share: your name, email address, and optionally your phone number, organization, city, timeline, budget range and message. Enquiries are sent from your own email or WhatsApp app, so you can review everything before it reaches us.",
     ],
   },
   {
     id: "use",
     heading: "How we use it",
     body: [
-      "We use your information only to respond to your enquiry, route it to the relevant Learning, Consulting or Events team, manage your registration, send confirmations and receipts, and share joining details. We do not sell your information or use it for unrelated marketing without your consent.",
+      "We use your information only to respond to your enquiry, route it to the relevant Learning, Consulting or Events team, manage your registration and share joining details. We do not sell your information or use it for unrelated marketing without your consent.",
     ],
   },
   {
     id: "share",
     heading: "Who we share it with",
     body: [
-      "Your details are accessible to the Asquared & Co. team members who handle your request, and to service providers who help us operate the website (hosting, secure data storage, transactional email and payment processing), solely for that purpose.",
+      "Your details are accessible only to the Asquared & Co. team members who handle your request, and to the email and messaging providers that deliver it.",
     ],
   },
   {
@@ -39,7 +39,7 @@ const sections = [
     id: "cookies",
     heading: "Cookies",
     body: [
-      "This website does not use advertising or tracking cookies. A strictly necessary cookie is used only for signed-in administrators.",
+      "This website does not use advertising or tracking cookies.",
     ],
   },
 ];

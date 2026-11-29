@@ -25,8 +25,6 @@ export default function Navbar() {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
 
-  if (pathname.startsWith("/admin")) return null;
-
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
   return (
