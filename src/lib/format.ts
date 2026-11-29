@@ -1,5 +1,3 @@
-import type { Workshop } from "./types";
-
 const TZ = "Asia/Kolkata";
 
 function asDate(ymd: string, hm = "12:00") {
@@ -43,16 +41,4 @@ export function formatINR(n: number) {
     currency: "INR",
     maximumFractionDigits: 0,
   }).format(n);
-}
-
-export function seatsLeft(w: Pick<Workshop, "seatsTotal" | "seatsBooked">) {
-  return Math.max(0, w.seatsTotal - w.seatsBooked);
-}
-
-export function seatLabel(w: Pick<Workshop, "seatsTotal" | "seatsBooked" | "registrationOpen">) {
-  const left = seatsLeft(w);
-  if (!w.registrationOpen) return "Registration closed";
-  if (left === 0) return "Fully booked";
-  if (left <= 5) return `Only ${left} seat${left === 1 ? "" : "s"} left`;
-  return `${left} of ${w.seatsTotal} seats available`;
 }

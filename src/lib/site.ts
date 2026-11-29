@@ -23,8 +23,9 @@ export const NAV = [
   { label: "Learning", href: "/learning" },
   { label: "Consulting", href: "/consulting" },
   { label: "Events", href: "/events" },
+  { label: "Magic Book Club", href: "/magic-book-club" },
   { label: "Founder's Desk", href: "/founders-desk" },
-  { label: "Workshops", href: "/workshops" },
+  { label: "Gallery", href: "/gallery" },
 ];
 
 export const ENQUIRE_HREF = "/enquire";

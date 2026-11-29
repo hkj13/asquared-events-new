@@ -1,40 +1,21 @@
-export const WORKSHOP_FORMATS = [
-  "Workshop",
-  "Masterclass",
-  "Book Club",
-  "Webinar",
-  "Retreat",
-] as const;
-export type WorkshopFormat = (typeof WORKSHOP_FORMATS)[number];
-
-export const WORKSHOP_MODES = ["In-person", "Virtual", "Hybrid"] as const;
-export type WorkshopMode = (typeof WORKSHOP_MODES)[number];
-
-/* A public-facing workshop, masterclass or ticketed gathering. Defined in
- * src/lib/catalog.ts; feeds the Home "Upcoming" showcase and /workshops. */
-export type Workshop = {
-  id: string;
+/* An Asquared event (public gathering, workshop or community meet). Defined
+ * in src/lib/catalog.ts; feeds Home, the Events page and /events/[slug]. */
+export type AsqEvent = {
   slug: string;
   title: string;
-  format: WorkshopFormat;
+  tagline: string;
   summary: string;
   date: string; // YYYY-MM-DD (IST)
   startTime: string; // HH:MM, 24h, IST
   endTime: string; // HH:MM, 24h, IST
-  mode: WorkshopMode;
-  location: string;
-  price: number; // INR per seat, 0 = free
-  seatsTotal: number;
-  seatsBooked: number; // update as seats are confirmed
-  takeaways: string[];
-  audience: string[]; // "Who it's for" / targets
-  prerequisites: string[];
-  curriculum: string[]; // "Module title: detail"
-  trainerName: string;
-  trainerBio: string;
-  image: string; // path in /public or https URL; empty = placeholder
-  published: boolean;
-  registrationOpen: boolean;
+  venue: string; // locality
+  city: string;
+  poster: string; // path in /public
+  posterSize: [number, number]; // poster width, height in px
+  audience?: string;
+  highlights: string[];
+  whyJoin?: string[];
+  included?: string[];
 };
 
 /* An essay or reflection on the Founder's Desk. */

@@ -101,10 +101,10 @@ export default function LearningPage() {
         <Reveal>
           <div className="mt-16 flex flex-col items-start gap-6 border border-divider bg-card p-8 md:flex-row md:items-center md:justify-between md:p-10">
             <div>
-              <p className="font-serif text-2xl text-ink">Looking for an open-enrolment programme?</p>
-              <p className="mt-1 text-slate">Public workshops and masterclasses are listed with live seat availability.</p>
+              <p className="font-serif text-2xl text-ink">Join us at a public gathering</p>
+              <p className="mt-1 text-slate">Upcoming Asquared events and community experiences are listed on our event calendar.</p>
             </div>
-            <ArrowLink href="/workshops">Browse workshops</ArrowLink>
+            <ArrowLink href="/events#calendar">View the event calendar</ArrowLink>
           </div>
         </Reveal>
       </section>

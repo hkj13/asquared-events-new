@@ -3,7 +3,7 @@ import { LegalDoc } from "@/components/LegalDoc";
 
 export const metadata: Metadata = {
   title: "Terms & Credits",
-  description: "Terms of use, workshop registrations, image usage and intellectual property for Asquared & Co.",
+  description: "Terms of use, event and membership registrations, image usage and intellectual property for Asquared & Co.",
 };
 
 const sections = [
@@ -16,9 +16,9 @@ const sections = [
   },
   {
     id: "registrations",
-    heading: "Workshop registrations",
+    heading: "Event & membership registrations",
     body: [
-      "Seat requests made through this website are confirmed personally by our team, who will share joining details and, for paid programmes, payment instructions. A seat is held once our team has confirmed it.",
+      "RSVPs and membership requests made through this website are confirmed personally by our team, who will share joining details and, where applicable, payment instructions. A place is held once our team has confirmed it.",
       "Session schedules, facilitators and venues may occasionally change; registered participants will be informed directly.",
     ],
   },

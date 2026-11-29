@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
-import { getReflections, getUpcomingWorkshops } from "@/lib/catalog";
+import { EVENTS, getReflections } from "@/lib/catalog";
 
 export const revalidate = 3600;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const core = ["", "/learning", "/consulting", "/events", "/founders-desk", "/workshops", "/enquire"].map(
+  const core = ["", "/learning", "/consulting", "/events", "/magic-book-club", "/founders-desk", "/gallery", "/enquire"].map(
     (path) => ({
       url: `${SITE_URL}${path}`,
       lastModified: now,
@@ -21,12 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.2,
   }));
 
-  const workshops = getUpcomingWorkshops();
+  const events = EVENTS;
   const reflections = getReflections();
   return [
     ...core,
-    ...workshops.map((w) => ({
-      url: `${SITE_URL}/workshops/${w.slug}`,
+    ...events.map((e) => ({
+      url: `${SITE_URL}/events/${e.slug}`,
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.7,

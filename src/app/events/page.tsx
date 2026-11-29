@@ -2,10 +2,16 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import Photo from "@/components/Photo";
 import Reveal from "@/components/Reveal";
-import GalleryGrid from "@/components/GalleryGrid";
-import { EnquiryBanner, SectionHeading } from "@/components/ui";
+import Gallery from "@/components/Gallery";
+import EventCard from "@/components/EventCard";
+import { ArrowLink, EnquiryBanner, SectionHeading } from "@/components/ui";
 import { EVENTS } from "@/lib/content";
-import { EVENT_GALLERY, MEDIA } from "@/lib/media";
+import { getPastEvents, getUpcomingEvents } from "@/lib/catalog";
+import { galleryBy } from "@/lib/gallery";
+import { MEDIA } from "@/lib/media";
+
+// Re-render hourly so events move from "Upcoming" to "Recently hosted" on time.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Asquared Events",
@@ -16,6 +22,8 @@ export const metadata: Metadata = {
 const PLAN_HREF = "/enquire?service=events";
 
 export default function EventsPage() {
+  const upcoming = getUpcomingEvents();
+  const past = getPastEvents();
   return (
     <>
       <PageHeader
@@ -25,6 +33,41 @@ export default function EventsPage() {
         media={MEDIA.eventsHero}
         cta={{ label: "Plan Your Event With Us", href: PLAN_HREF }}
       />
+
+      {/* Event calendar */}
+      <section id="calendar" className="scroll-mt-20 border-b border-divider bg-card/60">
+        <div className="section">
+          <SectionHeading
+            eyebrow="Event calendar"
+            title={upcoming.length ? "Join us at our next gathering." : "New dates are on the way."}
+            intro="Public gatherings and community experiences hosted by Asquared. Reserve your spot in a couple of taps."
+          />
+          {upcoming.length > 0 && (
+            <>
+              <p className="eyebrow mt-14">Upcoming</p>
+              <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {upcoming.map((e, i) => (
+                  <Reveal key={e.slug} delay={i * 0.06}>
+                    <EventCard e={e} />
+                  </Reveal>
+                ))}
+              </div>
+            </>
+          )}
+          {past.length > 0 && (
+            <>
+              <p className="eyebrow mt-14">Recently hosted</p>
+              <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {past.map((e, i) => (
+                  <Reveal key={e.slug} delay={i * 0.06}>
+                    <EventCard e={e} past />
+                  </Reveal>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      </section>
 
       {/* Event portfolio & scopes */}
       <section className="section">
@@ -58,14 +101,16 @@ export default function EventsPage() {
       <section className="border-t border-divider bg-card/60">
         <div className="section">
           <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <SectionHeading eyebrow="Gallery" title="Rooms we have set." />
+            <SectionHeading
+              eyebrow="Gallery"
+              title="Rooms we have set."
+              intro="Event setups, audience engagement and retreats from recent Asquared gatherings."
+            />
             <Reveal>
-              <p className="max-w-sm text-sm text-slate">
-                Event setups, audience engagement and retreats from recent Asquared gatherings.
-              </p>
+              <ArrowLink href="/gallery?category=events">See all event photos</ArrowLink>
             </Reveal>
           </div>
-          <GalleryGrid items={EVENT_GALLERY} />
+          <Gallery items={galleryBy("events").slice(0, 12)} filters={false} />
         </div>
       </section>
 

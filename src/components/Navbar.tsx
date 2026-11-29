@@ -49,7 +49,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <div className="hidden items-center gap-8 lg:flex">
+          <div className="hidden items-center gap-7 xl:flex">
             {NAV.map((item) => (
               <Link
                 key={item.href}
@@ -68,7 +68,7 @@ export default function Navbar() {
           </div>
 
           <button
-            className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] lg:hidden"
+            className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] xl:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
@@ -86,7 +86,7 @@ export default function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-canvas px-6 pt-24 lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-canvas px-6 pt-24 xl:hidden"
           >
             <div className="flex flex-col">
               {[{ label: "Home", href: "/" }, ...NAV, { label: "Enquire", href: ENQUIRE_HREF }].map((item, i) => (

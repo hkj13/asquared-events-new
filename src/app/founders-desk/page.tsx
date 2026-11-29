@@ -6,7 +6,7 @@ import { EnquiryBanner, SectionHeading, Watermark } from "@/components/ui";
 import { BOOK_CLUB, FOUNDER } from "@/lib/content";
 import { MEDIA } from "@/lib/media";
 import { formatDate } from "@/lib/format";
-import { getReflections, getUpcomingWorkshops } from "@/lib/catalog";
+import { getReflections } from "@/lib/catalog";
 
 export const revalidate = 3600;
 
@@ -18,9 +18,7 @@ export const metadata: Metadata = {
 
 export default function FoundersDeskPage() {
   const reflections = getReflections();
-  const upcoming = getUpcomingWorkshops();
   const [lead, ...rest] = reflections;
-  const nextCircle = upcoming.find((w) => w.format === "Book Club");
 
   return (
     <>
@@ -190,14 +188,11 @@ export default function FoundersDeskPage() {
           <div className="md:col-span-5 md:col-start-8">
             <SectionHeading eyebrow="A community initiative" title={BOOK_CLUB.title} />
             <Reveal delay={0.06}>
-              <p className="mt-4 font-serif text-xl italic text-champagne-deep">{BOOK_CLUB.tagline}</p>
-              {BOOK_CLUB.body.map((p) => (
-                <p key={p} className="mt-5 leading-relaxed text-slate">
-                  {p}
-                </p>
-              ))}
-              <ul className="mt-8 grid grid-cols-3 gap-4 border-t border-divider pt-6">
-                {BOOK_CLUB.focus.map((f) => (
+              <p className="mt-4 font-serif text-xl italic text-champagne-deep">{BOOK_CLUB.subtitle}</p>
+              <p className="mt-5 leading-relaxed text-slate">{BOOK_CLUB.story[0]}</p>
+              <p className="mt-5 font-serif text-xl leading-snug text-ink">{BOOK_CLUB.promise}</p>
+              <ul className="mt-8 grid grid-cols-2 gap-4 border-t border-divider pt-6 sm:grid-cols-4">
+                {BOOK_CLUB.pillars.map((f) => (
                   <li key={f} className="font-serif text-lg leading-snug text-ink">
                     {f}
                   </li>
@@ -205,23 +200,12 @@ export default function FoundersDeskPage() {
               </ul>
             </Reveal>
             <Reveal delay={0.12}>
-              {nextCircle && (
-                <p className="mt-8 text-sm text-slate">
-                  Next circle:{" "}
-                  <Link href={`/workshops/${nextCircle.slug}`} className="link-underline font-medium text-ink">
-                    {nextCircle.title}, {formatDate(nextCircle.date, { year: undefined })}
-                  </Link>
-                </p>
-              )}
               <div className="mt-8 flex flex-wrap gap-3 [&>*]:whitespace-nowrap">
-                <Link href={nextCircle ? `/workshops/${nextCircle.slug}` : "/workshops"} className="btn-primary">
-                  Join a Discussion
+                <Link href="/magic-book-club" className="btn-primary">
+                  Explore the Club
                 </Link>
-                <Link
-                  href="/enquire?service=partnerships&need=Corporate%20Book%20Circle%20Sponsorship"
-                  className="btn-outline"
-                >
-                  Sponsor a Corporate Book Circle
+                <Link href="/magic-book-club#membership" className="btn-outline">
+                  Membership · {BOOK_CLUB.membership.price}
                 </Link>
               </div>
             </Reveal>

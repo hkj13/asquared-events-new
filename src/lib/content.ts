@@ -1,7 +1,7 @@
 import { MEDIA } from "./media";
 
-/* Static page copy for Asquared & Co. Workshops and Founder's Desk
- * reflections live in src/lib/catalog.ts. */
+/* Static page copy for Asquared & Co. Events and Founder's Desk
+ * reflections live in src/lib/catalog.ts; gallery images in gallery.ts. */
 
 export const HOME = {
   headline: "People. Possibilities. Progress.",
@@ -178,10 +178,46 @@ export const FOUNDER = {
 
 export const BOOK_CLUB = {
   title: "The Magic Book Club",
-  tagline: "Curated reading. Author interactions. Shared intellectual growth.",
-  body: [
-    "Founded by Archana, The Magic Book Club began with a handful of readers around a single table and has grown into a thriving community of readers and leaders, meeting on-ground and online.",
-    "Each circle is built around curated reading and honest conversation, with regular author interactions and an open stage for members who are ready to share their own writing.",
+  subtitle: "Readers' Community",
+  forum: "A Readers' Forum by Asquared",
+  pillars: ["Read", "Connect", "Discover", "Belong"],
+  promise: "More than a book club… a community of stories!",
+  manifesto:
+    "Where every reader has a voice, every author has a story, and every connection opens a new chapter.",
+  story: [
+    "It began the way the best things do, quietly. A handful of readers around a single table, and a shared belief that a good book is better shared. Archana built The Magic Book Club from that first meet into a thriving circle of 50+ readers and authors who now show up for each other as much as for the books.",
+    "There are on-ground circles and online sessions. There are schoolkids and CXOs in the same conversation. And every so often, a reader finds the courage to share their own writing, and becomes an author in front of the friends who got them there.",
   ],
-  focus: ["Curated reading lists", "Author interactions", "Shared intellectual growth"],
+  stats: [
+    { value: "50+", label: "Readers & authors in the circle" },
+    { value: "Online & offline", label: "Meetups through the year" },
+    { value: "Ages 7+", label: "Because stories are for everyone" },
+  ],
+  features: [
+    { icon: "users", title: "Reader Meetups", detail: "Online & offline" },
+    { icon: "feather", title: "Meet the Authors", detail: "Conversations & inspiration" },
+    { icon: "gift", title: "Quarterly Goodies", detail: "Curated surprises" },
+    { icon: "network", title: "Reader Networking", detail: "Connect with fellow readers" },
+    { icon: "mic", title: "Your Story, Your Stage", detail: "Feature on our podcast & YouTube" },
+    { icon: "book", title: "The Book Swap Corner", detail: "Exchange books" },
+    { icon: "trophy", title: "Reader of the Month", detail: "Get recognised" },
+    { icon: "pen", title: "The Unpublished Pages", detail: "Share your writing" },
+    { icon: "calendar", title: "The 30-Day Reading Challenge", detail: "Build the reading habit" },
+    { icon: "coffee", title: "Literary Hangouts", detail: "Relaxed meetups with readers" },
+    { icon: "puzzle", title: "Themed Discussions, Quizzes & Book Games", detail: "Play, debate and discover" },
+  ],
+  membership: {
+    name: "Annual Membership",
+    price: "₹2,000",
+    term: "One-time subscription for 12 months",
+    includes: [
+      "All meetups free",
+      "Quarterly goodies",
+      "Conversations with authors",
+      "Networking with fellow readers & influencers",
+      "Chance to feature in our podcast / YouTube videos",
+    ],
+    eligibility: "Open to readers aged 7+",
+    eligibilityNote: "Because stories are for everyone!",
+  },
 };

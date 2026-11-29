@@ -19,7 +19,6 @@ export const REQUIREMENTS: Record<ServiceCategory, string[]> = {
     "Train-the-Trainer (TTT) Certification",
     "AI-Enabled Learning Design",
     "Interactive Workshop",
-    "Public Workshop / Masterclass Seat",
     "Other learning requirement",
   ],
   consulting: [
@@ -39,10 +38,12 @@ export const REQUIREMENTS: Record<ServiceCategory, string[]> = {
     "Pop-Up / Community Gathering",
     "Brand Activation",
     "Author Event / Fireside Chat",
+    "RSVP for an Upcoming Asquared Event",
     "Other event requirement",
   ],
   partnerships: [
     "Corporate Book Circle Sponsorship",
+    "The Magic Book Club Membership",
     "Speaking Engagement / Keynote",
     "Co-hosted Programme",
     "Media & Content Collaboration",

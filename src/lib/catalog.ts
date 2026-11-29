@@ -1,118 +1,44 @@
-import type { Reflection, Workshop } from "./types";
+import type { AsqEvent, Reflection } from "./types";
 
-/* Workshops & Founder's Desk content.
+/* Events & Founder's Desk content.
  *
- * To add a workshop or reflection, add an entry below and redeploy. Workshops
- * whose date has passed drop off the "Upcoming" listings automatically
- * (pages revalidate hourly).
- *
- * NOTE: the dates, fees and seat counts of the workshops below are SAMPLE
- * values. Confirm them before go-live. */
+ * To add an event or reflection, add an entry below and redeploy. Events
+ * move from "Upcoming" to "Recently hosted" automatically once their date has
+ * passed (pages revalidate hourly). */
 
-const TRAINER_BIO =
-  "Archana Chandrasekar is the founder of Asquared & Co. An internationally trained facilitator and certified PoSH trainer, she has trained more than 15,000 professionals and leaders since 2013 and designed 20+ behavioural programmes used by MNCs, colleges and institutes across India and abroad.";
-
-export const WORKSHOPS: Workshop[] = [
+export const EVENTS: AsqEvent[] = [
   {
-    id: "ws-1",
-    slug: "magic-book-club-december-circle",
-    title: "The Magic Book Club · December Circle",
-    format: "Book Club",
+    slug: "saree-brunch-vision-board",
+    title: "Saree Brunch & Vision Board",
+    tagline: "Dream · Plan · Achieve",
     summary:
-      "An intimate evening of curated reading and honest conversation with fellow readers and leaders. Bring a book you loved this year; leave with three you'll want to read next.",
-    date: "2026-12-13",
-    startTime: "17:00",
-    endTime: "19:00",
-    mode: "In-person",
-    location: "Chennai (venue shared on registration)",
-    price: 0,
-    seatsTotal: 30,
-    seatsBooked: 0,
-    takeaways: [
-      "A curated reading list from the year's best conversations",
-      "Structured discussion that keeps every voice in the room",
-      "A community of readers who show up for each other",
-    ],
-    audience: ["Readers of every age and stage", "Professionals looking for a thoughtful community"],
-    prerequisites: ["None. Bring a book you loved, or simply bring yourself."],
-    curriculum: [
-      "Opening circle: the book that stayed with you this year",
-      "Curated discussion: one theme, many perspectives",
-      "Reader to author: an open mic for original writing",
-    ],
-    trainerName: "Archana Chandrasekar",
-    trainerBio: TRAINER_BIO,
-    image: "/images/BookClub-Reading.jpg",
-    published: true,
-    registrationOpen: true,
+      "Drape your favourite saree, settle in for a leisurely brunch, and create a vision board for the year ahead in warm, like-minded company.",
+    date: "2026-12-21",
+    startTime: "10:30",
+    endTime: "13:30",
+    venue: "Saibaba Colony",
+    city: "Coimbatore",
+    poster: "/images/posters/saree-brunch-vision-board.jpg",
+    posterSize: [1199, 1312],
+    highlights: ["Saree brunch", "Vision board making", "Dream, plan & set intentions", "Connect with like-minded people"],
   },
   {
-    id: "ws-2",
-    slug: "executive-presence-masterclass",
-    title: "Executive Presence & Strategic Communication",
-    format: "Masterclass",
+    slug: "little-hand-happy-hearts",
+    title: "Little Hand Happy Hearts",
+    tagline: "A creative day for parents & children",
     summary:
-      "A live, practice-led masterclass for managers stepping into senior rooms: how to be heard, how to hold a room, and how to communicate decisions with clarity and calm.",
-    date: "2027-01-16",
-    startTime: "10:00",
-    endTime: "13:00",
-    mode: "Virtual",
-    location: "Live online (Zoom)",
-    price: 2499,
-    seatsTotal: 40,
-    seatsBooked: 0,
-    takeaways: [
-      "A personal presence profile and a 30-day practice plan",
-      "Frameworks for structuring high-stakes conversations",
-      "Live feedback on delivery, voice and composure",
-    ],
-    audience: ["Middle and senior managers", "First-time people leaders", "Client-facing professionals"],
-    prerequisites: ["At least 2 years of work experience", "Camera-on participation for practice rounds"],
-    curriculum: [
-      "Presence, decoded: what senior rooms actually notice",
-      "Structuring the message: from data to decision",
-      "Composure under pressure: handling pushback and silence",
-      "Practice lab: live delivery with facilitator feedback",
-    ],
-    trainerName: "Archana Chandrasekar",
-    trainerBio: TRAINER_BIO,
-    image: "/images/HybridVirtuals2.jpg",
-    published: true,
-    registrationOpen: true,
-  },
-  {
-    id: "ws-3",
-    slug: "posh-internal-committee-readiness",
-    title: "PoSH Internal Committee Readiness Workshop",
-    format: "Workshop",
-    summary:
-      "A rigorous, scenario-led workshop for Internal Committee members and HR teams: the law, the process, and the judgement needed to run inquiries fairly and confidently.",
-    date: "2027-02-06",
-    startTime: "09:30",
-    endTime: "16:30",
-    mode: "In-person",
-    location: "Chennai",
-    price: 4999,
-    seatsTotal: 25,
-    seatsBooked: 0,
-    takeaways: [
-      "Clarity on IC roles, timelines and statutory obligations",
-      "Hands-on practice with inquiry scenarios and documentation",
-      "Templates for annual reporting and awareness planning",
-    ],
-    audience: ["Internal Committee members", "HR business partners", "Compliance and people leaders"],
-    prerequisites: ["Current or incoming IC membership, or an HR / compliance role"],
-    curriculum: [
-      "The PoSH Act in practice: scope, duties and timelines",
-      "Running an inquiry: process, fairness and confidentiality",
-      "Case clinic: scenario-based decision making",
-      "Reporting, awareness and building a safe culture",
-    ],
-    trainerName: "Archana Chandrasekar",
-    trainerBio: TRAINER_BIO,
-    image: "/images/PoshTraining.jpg",
-    published: true,
-    registrationOpen: true,
+      "A joyful morning for parents and children to paint, make, solve and listen to stories together, built around spending real, unhurried time with each other.",
+    date: "2026-11-21",
+    startTime: "10:30",
+    endTime: "13:30",
+    venue: "Nungambakkam",
+    city: "Chennai",
+    poster: "/images/posters/little-hand-happy-hearts.jpg",
+    posterSize: [1054, 1492],
+    audience: "For parents & children (7+ years)",
+    highlights: ["Painting session", "Creative DIY workshop", "Parent-child puzzle time", "Storytelling corner"],
+    whyJoin: ["Spend quality time together", "Unleash creativity", "Build stronger bonds", "Make new friends"],
+    included: ["Snack break", "Recognition & goodies", "Take-home creation"],
   },
 ];
 
@@ -203,17 +129,25 @@ export function todayIST() {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
 }
 
-const byStart = (a: Workshop, b: Workshop) =>
-  (a.date + a.startTime).localeCompare(b.date + b.startTime);
+const byStart = (a: AsqEvent, b: AsqEvent) => (a.date + a.startTime).localeCompare(b.date + b.startTime);
 
-export function getUpcomingWorkshops(limit?: number) {
+export function getUpcomingEvents(limit?: number) {
   const today = todayIST();
-  const list = WORKSHOPS.filter((w) => w.published && w.date >= today).sort(byStart);
+  const list = EVENTS.filter((e) => e.date >= today).sort(byStart);
   return limit ? list.slice(0, limit) : list;
 }
 
-export function getWorkshop(slug: string) {
-  return WORKSHOPS.find((w) => w.slug === slug && w.published) ?? null;
+export function getPastEvents() {
+  const today = todayIST();
+  return EVENTS.filter((e) => e.date < today).sort((a, b) => byStart(b, a));
+}
+
+export function getEvent(slug: string) {
+  return EVENTS.find((e) => e.slug === slug) ?? null;
+}
+
+export function isPast(e: AsqEvent) {
+  return e.date < todayIST();
 }
 
 export function getReflections() {

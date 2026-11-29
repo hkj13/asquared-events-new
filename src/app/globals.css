@@ -86,6 +86,13 @@ body {
   transform-origin: left;
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 ::selection {
   background: #c5a059;
   color: #1a1a1a;

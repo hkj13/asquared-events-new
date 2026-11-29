@@ -32,7 +32,7 @@ export const MEDIA = {
 
   // Consulting
   consultingHero: m("/images/PoshTraining.jpg", "PoSH & HR advisory session", "center 35%"),
-  consultingAdvisory: m("/images/LeadershipSession3.jpg", "Leadership advisory session"),
+  consultingAdvisory: m("/images/Auditorium-Session.jpg", "Large-format corporate session", "60% center"),
 
   // Events
   eventsHero: m("/images/EmployeeEngagement1.jpg", "Corporate offsite"),
@@ -50,19 +50,3 @@ export const MEDIA = {
   bookClubReading: m("/images/BookClub-Reading.jpg", "A book circle in session"),
   bookClubHost: m("/images/Archana-Reading.jpg", "Archana reading", "center 25%"),
 } satisfies Record<string, MediaSlot>;
-
-/* Authentic photography for the Events gallery grid. */
-export const EVENT_GALLERY: MediaSlot[] = [
-  m("/images/CorporateRetreat2.jpg", "Leadership offsite"),
-  m("/images/Popexpo3.jpg", "Evening pop-up"),
-  m("/images/ThemedEvents2.jpg", "Event stage design"),
-  m("/images/CorporateRetreat5.jpg", "Retreat hospitality"),
-  m("/images/Christmas-Family.jpg", "Festive community gathering"),
-  m("/images/EmployeeEngagement2.jpg", "Engagement day outdoors"),
-  m("/images/Partys1.jpg", "Themed celebration set-up"),
-  m("/images/ThemedEvents5.jpg", "Reunion photo wall"),
-  m("/images/Workshops1.jpg", "Workshop cohort"),
-  m("/images/Popexpo4.jpg", "Activation welcome"),
-  m("/images/BookClub-Outdoor.jpg", "Community outing"),
-  m("/images/Candid-Networking.jpg", "Networking evening"),
-];

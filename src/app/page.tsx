@@ -1,17 +1,19 @@
 import Link from "next/link";
 import Photo from "@/components/Photo";
 import Reveal from "@/components/Reveal";
-import WorkshopCard from "@/components/WorkshopCard";
+import EventCard from "@/components/EventCard";
 import { ArrowLink, EnquiryBanner, SectionHeading, Watermark } from "@/components/ui";
 import { HOME, METRICS, PILLARS, FOUNDER } from "@/lib/content";
 import { MEDIA } from "@/lib/media";
-import { getFeaturedReflection, getUpcomingWorkshops } from "@/lib/catalog";
+import { getFeaturedReflection, getPastEvents, getUpcomingEvents } from "@/lib/catalog";
 
-// Re-render hourly so past workshops drop off the showcase.
+// Re-render hourly so past events drop off the showcase.
 export const revalidate = 3600;
 
 export default function Home() {
-  const upcoming = getUpcomingWorkshops(3);
+  const upcoming = getUpcomingEvents(2);
+  // Fill the row with recently hosted events when there are fewer than two upcoming.
+  const recent = getPastEvents().slice(0, Math.max(0, 2 - upcoming.length));
   const featured = getFeaturedReflection();
 
   return (
@@ -135,34 +137,60 @@ export default function Home() {
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <SectionHeading
               eyebrow="Upcoming"
-              title="Workshops, masterclasses & gatherings."
-              intro="Public programmes and community circles open for registration."
+              title="Gatherings & community."
+              intro="Upcoming Asquared events and The Magic Book Club, our readers' community."
             />
             <Reveal>
-              <ArrowLink href="/workshops">View all programmes</ArrowLink>
+              <ArrowLink href="/events#calendar">View all events</ArrowLink>
             </Reveal>
           </div>
-          {upcoming.length > 0 ? (
-            <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {upcoming.map((w, i) => (
-                <Reveal key={w.id} delay={i * 0.08}>
-                  <WorkshopCard w={w} showImage={false} />
-                </Reveal>
-              ))}
-            </div>
-          ) : (
-            <Reveal>
-              <div className="mt-14 border border-divider bg-card p-10 text-center">
-                <p className="font-serif text-2xl text-ink">New dates are being finalised.</p>
-                <p className="mt-3 text-slate">
-                  Register your interest and we&rsquo;ll let you know when the next cohort opens.
-                </p>
-                <Link href="/enquire?service=learning&need=Public%20Workshop%20%2F%20Masterclass%20Seat" className="btn-outline mt-7">
-                  Register Interest
-                </Link>
-              </div>
+          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {upcoming.map((e, i) => (
+              <Reveal key={e.slug} delay={i * 0.08}>
+                <EventCard e={e} />
+              </Reveal>
+            ))}
+            {recent.map((e, i) => (
+              <Reveal key={e.slug} delay={(upcoming.length + i) * 0.08}>
+                <EventCard e={e} past />
+              </Reveal>
+            ))}
+            {upcoming.length + recent.length === 0 && (
+              <Reveal>
+                <div className="flex h-full flex-col justify-center border border-divider bg-card p-10">
+                  <p className="font-serif text-2xl text-ink">New dates are on the way.</p>
+                  <p className="mt-3 text-slate">Tell us you&rsquo;d like an invite to our next gathering.</p>
+                  <Link href="/enquire?service=events" className="btn-outline mt-7 self-start">
+                    Get Notified
+                  </Link>
+                </div>
+              </Reveal>
+            )}
+            <Reveal delay={0.16}>
+              <Link
+                href="/magic-book-club"
+                className="group relative flex h-full min-h-[460px] flex-col justify-end overflow-hidden bg-ink text-canvas"
+              >
+                <Photo media={MEDIA.bookClubLead} sizes="(max-width: 768px) 100vw, 33vw" className="!absolute inset-0 opacity-60 transition-opacity duration-500 group-hover:opacity-70" />
+                <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/10" aria-hidden />
+                <span className="relative p-7">
+                  <span className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-champagne">
+                    Readers&rsquo; Community · Ages 7+
+                  </span>
+                  <span className="mt-2 block font-serif text-3xl font-medium leading-tight">The Magic Book Club</span>
+                  <span className="mt-2 block text-sm leading-relaxed text-canvas/75">
+                    Reader meetups, author conversations, quarterly goodies and more. Annual membership ₹2,000.
+                  </span>
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium">
+                    <span className="link-underline">Join the community</span>
+                    <span className="text-champagne transition-transform duration-300 group-hover:translate-x-1" aria-hidden>
+                      &rarr;
+                    </span>
+                  </span>
+                </span>
+              </Link>
             </Reveal>
-          )}
+          </div>
         </div>
       </section>
 
