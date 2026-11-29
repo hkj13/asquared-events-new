@@ -1,5 +1,6 @@
 import type { Config } from "tailwindcss";
 
+/* Asquared & Co. design tokens (spec §2, "Design Tokens & Palette"). */
 const config: Config = {
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,45 +10,27 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        cream: "#F5EDD9",
-        paper: "#FBF6E9",
-        sand: "#EBDFC2",
-        ink: "#171207",
-        espresso: "#241B0E",
-        gold: "#B4893C",
-        "gold-soft": "#CBA85F",
-        "gold-deep": "#8A6721",
-        clay: "#A24F2C",
+        canvas: "#FAF8F5", // Warm Ivory, primary background
+        ink: "#1A1A1A", // Dark Charcoal, primary text & headers
+        slate: "#4A4A4A", // Slate Gray, body & supporting copy
+        champagne: {
+          DEFAULT: "#C5A059", // Muted Champagne Gold, accents, borders, CTAs, active states
+          deep: "#8A6A2E", // same hue, darkened for small text on ivory (AA contrast)
+          soft: "#E9DCC0", // tint for placeholders & hover fills
+        },
+        card: "#FFFFFF", // Pure White, cards & containers
+        divider: "#E6E1DA", // Soft Greige, structural lines & table borders
+        mist: "#EFEBE4", // neutral placeholder tone
       },
       fontFamily: {
-        display: ["var(--font-display)", "Georgia", "serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "monospace"],
       },
       letterSpacing: {
-        eyebrow: "0.28em",
+        eyebrow: "0.24em",
       },
       maxWidth: {
-        edge: "1440px",
-      },
-      keyframes: {
-        marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-        grain: {
-          "0%,100%": { transform: "translate(0,0)" },
-          "10%": { transform: "translate(-5%,-10%)" },
-          "30%": { transform: "translate(3%,-15%)" },
-          "50%": { transform: "translate(-8%,5%)" },
-          "70%": { transform: "translate(6%,10%)" },
-          "90%": { transform: "translate(-3%,8%)" },
-        },
-      },
-      animation: {
-        marquee: "marquee 40s linear infinite",
-        "marquee-slow": "marquee 60s linear infinite",
-        grain: "grain 8s steps(6) infinite",
+        edge: "1280px",
       },
     },
   },
